@@ -34,7 +34,8 @@ button{cursor:pointer;border:0;background:none}
 /* login */
 #login{min-height:100%;background:radial-gradient(90% 55% at 50% 0%,#1f7468 0%,transparent 70%),linear-gradient(180deg,#103a37,var(--ink) 55%);color:#fff;display:flex;align-items:center;padding:28px 22px}
 #login .box{width:100%;max-width:400px;margin:0 auto;text-align:center}
-#login .school{font-size:11.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#bfe3d6;margin-bottom:22px}
+#login .school{font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#bfe3d6;margin:0 auto 22px;display:block;line-height:1.6}
+#login .school u{text-decoration:none;letter-spacing:.06em;text-transform:none;color:var(--gold);font-weight:600;margin-left:6px;border-bottom:1px dotted var(--gold)}
 #login .mark{width:84px;height:84px;border-radius:26px;margin:0 auto 16px;box-shadow:0 14px 34px rgba(0,0,0,.35),0 0 0 8px rgba(240,168,28,.14)}
 #login .mark svg{width:54px;height:54px}
 #login .brand{font-size:44px;line-height:1;letter-spacing:.2em;margin-right:-.2em}
@@ -64,6 +65,8 @@ header{background:var(--ink);color:#fff;position:sticky;top:0;z-index:5}
 header .wrap{display:flex;align-items:center;gap:12px;padding:12px 16px}
 header .brand{font-size:18px;line-height:1.1}
 header .hb{min-width:0} header .tag{font-size:11px;line-height:1.25;color:#ffd98a}
+header .rc{margin-left:8px;font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:2px 6px;border-radius:6px;background:rgba(255,255,255,.14);color:#ffd98a;vertical-align:3px}
+header .rc:empty{display:none} header .rc.scan{background:var(--gold);color:var(--ink)}
 #pill{margin-left:auto;font-size:12px;font-weight:700;padding:7px 11px;border-radius:99px;background:rgba(255,255,255,.12);display:flex;gap:6px;align-items:center;white-space:nowrap}
 #pill i{width:8px;height:8px;border-radius:50%;background:#62e0a9}
 #pill.wait i{background:var(--gold)} #pill.off i{background:#ff8a80}
@@ -81,7 +84,7 @@ h3{font-size:13px;text-transform:uppercase;letter-spacing:.09em;color:var(--mute
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .row>*{flex:1;min-width:0}
-select,input[type=date],input[type=month],input[type=text],input[type=time],input[type=number],input[type=search],textarea{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;outline:none;min-height:44px}
+select,input[type=date],input[type=month],input[type=text],input[type=time],input[type=number],input[type=search],input[type=password],input[type=tel],input[type=url],textarea{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;outline:none;min-height:44px}
 select:focus,input:focus,textarea:focus{border-color:var(--leaf)}
 .btn{padding:12px 14px;border-radius:13px;background:var(--green);color:#fff;font-weight:700;text-align:center;min-height:44px}
 .btn.gold{background:var(--gold);color:var(--ink)} .btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
@@ -154,6 +157,23 @@ linear-gradient(var(--gold),var(--gold)) 100% 100%/34px 4px,linear-gradient(var(
 .rk{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;flex:none;background:#eee8da;color:var(--ink)}
 .rk.r1{background:#f0c24b} .rk.r2{background:#d9dde0} .rk.r3{background:#e8b98f}
 .li .val{text-align:right;font-weight:800;font-size:14px;flex:none} .li .val small{display:block;font-weight:600;color:var(--muted);font-size:11px}
+.mi{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-top:1px solid var(--line);text-align:left}
+.mi:first-child{border-top:0} .mi .nm{flex:1;min-width:0;font-weight:700;font-size:15px} .mi .nm small{display:block;font-weight:500;color:var(--muted);font-size:12.5px;margin-top:2px}
+.mic{width:38px;height:38px;border-radius:12px;background:var(--mint);display:grid;place-items:center;flex:none}
+.mic svg{width:21px;height:21px;stroke:var(--green);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.chev{color:var(--muted);font-size:22px;font-weight:300;flex:none}
+.gs .bar{height:8px;border-radius:99px;background:#eae4d6;margin:10px 0 6px;overflow:hidden} .gs .bar i{display:block;height:100%;background:var(--leaf);border-radius:99px}
+.gsi{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:7px 2px;font-size:14px;font-weight:600}
+.gsi span{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);font-size:12px;color:var(--muted);flex:none}
+.gsi.ok{color:var(--muted);font-weight:500} .gsi.ok span{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.fld{display:flex;flex-direction:column;gap:4px;min-width:0} .fld.full{grid-column:1/-1}
+.fld>span{font-size:12px;font-weight:700;color:var(--muted)} .fld small{font-size:11.5px;color:var(--muted)}
+.lgs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.lg{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px;background:#fff}
+.lg img{width:52px;height:52px;object-fit:contain;flex:none} .lg b{font-size:12.5px;display:block;line-height:1.25}
+.lnk{font-size:12.5px;word-break:break-all;background:#fff;border:1px dashed var(--line);border-radius:12px;padding:10px;color:var(--green)}
+body.scanmode nav{display:none} body.scanmode #app{padding-bottom:20px}
 .pchip{font-size:13px;font-weight:700;border:1.5px solid var(--line);border-radius:99px;padding:8px 12px;background:#fff}
 .pchip.on{border-color:var(--leaf);background:var(--mint);color:var(--green)}
 .pick{display:flex;align-items:center;gap:10px;padding:9px 2px;border-top:1px solid var(--line);font-size:14px}
@@ -226,7 +246,7 @@ linear-gradient(var(--gold),var(--gold)) 100% 100%/34px 4px,linear-gradient(var(
 
 <div id="login">
   <div class="box">
-    <div class="school">Samal Senior High School</div>
+    <button class="school" id="schoolBtn" type="button"><span id="schoolName">Choose your school</span> <u>change</u></button>
     <div class="mark"><svg viewBox="0 0 28 28" fill="none" stroke="#0d2f2d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V5a2 2 0 0 1 2-2h4M19 3h4a2 2 0 0 1 2 2v4M25 19v4a2 2 0 0 1-2 2h-4M9 25H5a2 2 0 0 1-2-2v-4"/><path d="M9 14.5l3.4 3.4L19.5 10.5"/></svg></div>
     <div class="brand">NARITO</div>
     <div class="mean"><b>N</b>urturing <b>A</b>ttendance through <b>R</b>ecording, <b>I</b>ntervention, <b>T</b>racking, and <b>O</b>utreach</div>
@@ -238,7 +258,6 @@ linear-gradient(var(--gold),var(--gold)) 100% 100%/34px 4px,linear-gradient(var(
       <span><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>In and Out Log</span>
       <span><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7.5 2.8C19.5 16.4 12 21 12 21z"/></svg>Early Interventions</span>
     </div>
-    <input id="api" type="url" placeholder="Paste the Web app link (ends in /exec)" aria-label="Web app link" hidden>
     <label class="plabel" for="pin">Enter your PIN to open</label>
     <input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="• • • • • •" aria-label="App PIN">
     <button id="go">Open NARITO</button>
@@ -251,7 +270,7 @@ linear-gradient(var(--gold),var(--gold)) 100% 100%/34px 4px,linear-gradient(var(
 <div id="app" hidden>
   <header><div class="wrap">
     <div class="mark"><svg viewBox="0 0 28 28" fill="none" stroke="#0d2f2d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V5a2 2 0 0 1 2-2h4M19 3h4a2 2 0 0 1 2 2v4M25 19v4a2 2 0 0 1-2 2h-4M9 25H5a2 2 0 0 1-2-2v-4"/><path d="M9 14.5l3.4 3.4L19.5 10.5"/></svg></div>
-    <div class="hb"><div class="brand">NARITO</div><div class="tag">Bawat pagdalo, binibilang. Bawat pagliban, tinutugunan.</div></div>
+    <div class="hb"><div class="brand">NARITO<span class="rc" id="roleChip"></span></div><div class="tag">Bawat pagdalo, binibilang. Bawat pagliban, tinutugunan.</div></div>
     <button id="pill"><i></i><span>Synced</span></button>
   </div></header>
   <main class="wrap" id="view"></main>
@@ -507,8 +526,10 @@ function coreSource_() {
 'use strict';
 const HAS_GAS = typeof google !== 'undefined' && google.script && google.script.run;
 const DEMO_MODE = !HAS_GAS && (location.protocol === 'file:' || /[?&]demo/.test(location.search));
-let API = HAS_GAS || DEMO_MODE ? '' : String(window.NARITO_API || '').trim();
-if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(API)) API = '';
+const okApi = u => /^https:\/\/script\.google\.com\/.+\/exec$/.test(String(u || '').trim());
+/* Which school's database this phone talks to: a setup link (?school= / ?api=) → the school chosen before on this phone →
+   the default school in config.js. Teachers never type the link: the admin shares a setup link or QR. */
+let API = '', SCHOOLS = [];
 const $ = (s, el) => (el || document).querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const LS = {
@@ -516,8 +537,17 @@ const LS = {
   set(k, v) { try { localStorage.setItem('narito_' + k, JSON.stringify(v)); } catch (e) {} }
 };
 const pad = n => ('0' + n).slice(-2);
-const today = () => { const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
-const nowHM = () => { const d = new Date(); return pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+/* School time: the phone clock corrected by the server's clock, so changing the phone's time cannot avoid "Late". */
+const CLK = { skew: LS.get('skew', 0), lastD: Date.now(), lastP: performance.now() };
+const nowD = () => new Date(Date.now() + CLK.skew);
+function setServerTime(ms) { if (!ms) return; CLK.skew = ms - Date.now(); LS.set('skew', CLK.skew); }
+setInterval(() => {                                    // phone clock moved BACK while the app is open → undo it
+  const d = Date.now() - CLK.lastD, p = performance.now() - CLK.lastP;
+  if (d < p - 60000) { CLK.skew += p - d; LS.set('skew', CLK.skew); }
+  CLK.lastD = Date.now(); CLK.lastP = performance.now();
+}, 15000);
+const today = () => { const d = nowD(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+const nowHM = () => { const d = nowD(); return pad(d.getHours()) + ':' + pad(d.getMinutes()); };
 const t12 = t => { if (!t) return ''; const p = t.split(':'), h = +p[0]; return ((h + 11) % 12 + 1) + ':' + p[1] + (h < 12 ? ' AM' : ' PM'); };
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const niceDate = d => MONTHS[+d.slice(5, 7) - 1] + ' ' + +d.slice(8) + ', ' + d.slice(0, 4);
@@ -525,9 +555,11 @@ const niceMonth = ym => MONTHS[+ym.slice(5, 7) - 1] + ' ' + ym.slice(0, 4);
 const DOWS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const pct = v => v == null ? '—' : (Math.round(v * 10) / 10) + '%';
 
-const A = { pin: '', boot: null, rec: {}, queue: LS.get('queue', []), loaded: {}, syncing: false,
+const A = { pin: '', role: '', boot: null, rec: {}, queue: LS.get('queue', []), loaded: {}, syncing: false,
   dev: LS.get('dev', null) || ('D' + Math.random().toString(36).slice(2, 7)) };
 LS.set('dev', A.dev);
+const devLabel = () => (LS.get('devName', '') ? LS.get('devName', '') + ' · ' : '') + A.dev;
+const can = need => ({ scan: 1, teacher: 2, admin: 3 }[A.role] || 0) >= ({ scan: 1, teacher: 2, admin: 3 }[need] || 0);
 const U = { wper: 'month', wday: '', mode: LS.get('mode', 'arrival'), view: 'scan', sec: 'ALL', scanSec: 'ALL', date: today(), tab: 'A', period: 'month', ym: today().slice(0, 7), sf2: null };
 
 /* ───────── server calls (or demo data when opened outside Apps Script) ───────── */
@@ -539,7 +571,7 @@ function call(fn, ...args) {
     if (!HAS_GAS) {                                   // hosted app → JSON API of the Apps Script web app
       fetch(API, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({ fn: fn, pin: A.pin, args: args }) })
-        .then(r => r.json()).then(j => { clearTimeout(t); j && j.ok ? res(j.data) : rej(new Error(j && j.error || 'Server error')); })
+        .then(r => r.json()).then(j => { clearTimeout(t); if (j && j.ok && j.data && j.data.serverTime) setServerTime(j.data.serverTime); j && j.ok ? res(j.data) : rej(new Error(j && j.error || 'Server error')); })
         .catch(e => { clearTimeout(t); rej(new Error('network: ' + (e && e.message || e))); });
       return;
     }
@@ -550,16 +582,14 @@ function call(fn, ...args) {
 
 /* ───────── login ───────── */
 async function login(pin, silent) {
-  if (!HAS_GAS && !DEMO_MODE && !API) {
-    const u = ($('#api').value || '').trim();
-    if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(u)) { $('#lmsg').textContent = 'Paste the Web app link first. It starts with https://script.google.com and ends in /exec'; return; }
-    API = u; LS.set('api', u);
-  }
+  if (!HAS_GAS && !DEMO_MODE && !API) { $('#lmsg').textContent = 'Choose your school first.'; schoolPicker(); return; }
+  if (!pin) { $('#lmsg').textContent = 'Type your PIN.'; return; }
   A.pin = pin;
   $('#lmsg').textContent = silent ? '' : 'Opening…';
   try {
     A.boot = await call('apiBoot'); A.secT = null;
     LS.set('boot', A.boot); LS.set('pin', pin);
+    if (A.boot.settings && A.boot.settings.school) { LS.set('schoolName', A.boot.settings.school); }
   } catch (e) {
     const m = String(e && e.message || e);
     const cached = LS.get('boot', null);
@@ -568,12 +598,30 @@ async function login(pin, silent) {
     else { $('#lmsg').textContent = navigator.onLine ? 'Checking the connection…' : 'No internet. Sign in once while online.'; if (navigator.onLine) $('#lmsg').textContent = await diagnose(m); return; }
   }
   if (!A.boot.sched) A.boot.sched = {};
+  A.role = A.boot.role || 'admin';                    // older servers had one PIN = admin
   const t = LS.get('recToday', null);
   if (t && t.d === today()) A.rec[t.d] = t.m;
   applyQueue();
   A.photos = A.photos || {}; loadPhotos();
   $('#login').hidden = true; $('#app').hidden = false;
-  go('scan'); pill(); sync(); refreshToday();
+  applyRole();
+  go(A.boot.needsSetup ? 'more' : 'scan'); pill(); sync(); refreshToday();
+  if (A.role === 'scan' && !LS.get('devName', '')) nameDevice();
+  if (A.boot.needsSetup) setupWizard();
+}
+/* What each PIN opens: Scanner = Scan only. Teacher = everything except Manage. Admin = everything. */
+function applyRole() {
+  document.body.classList.toggle('scanmode', A.role === 'scan');
+  document.querySelectorAll('nav button').forEach(b => { b.hidden = A.role === 'scan' && b.dataset.v !== 'scan'; });
+  const mb = $('nav button[data-v=more]');
+  if (mb) mb.lastChild.textContent = A.role === 'admin' ? 'Manage' : 'More';
+  const c = $('#roleChip');
+  if (c) { c.textContent = { scan: 'Scanner', teacher: 'Teacher', admin: 'Admin' }[A.role] || ''; c.className = 'rc ' + A.role; }
+}
+function nameDevice() {
+  sheet(`<h4>Name this scanner</h4><div class="note">Shown with every scan so the school knows which phone recorded it.</div>
+    <div class="opt"><input type="text" id="dvN" maxlength="30" placeholder="e.g. Main Gate, Back Gate, Room 12" value="${esc(LS.get('devName', ''))}"><button class="btn" id="dvS">Save</button></div>`);
+  $('#dvS').onclick = () => { LS.set('devName', $('#dvN').value.trim()); closeSheet(); toast('Scanner name saved.'); if (U.view === 'scan') vScan(); };
 }
 /* Finds out WHY the Google Sheet cannot be reached, and says what to do. */
 async function diagnose(detail) {
@@ -725,7 +773,7 @@ function applyEvent(q) {
 }
 function saveToday() { LS.set('recToday', { d: today(), m: A.rec[today()] || {} }); }
 function record(q) {
-  q.dev = A.dev;
+  q.dev = devLabel();
   applyEvent(q); if (q.d === today()) saveToday();
   A.queue.push(q); LS.set('queue', A.queue); pill(); sync();
 }
@@ -805,7 +853,7 @@ function go(v) {
   } catch (e) { viewError(v, e); }
   scrollTo(0, 0);
 }
-const APP_V = 'NARITO build 2026-11-18e';
+const APP_V = 'NARITO build 2026-11-27';
 /* Shows WHY a tab could not open (instead of doing nothing), with a safe repair button. */
 function viewError(v, e) {
   const names = { scan: 'Scan', today: 'Daily', reports: 'Reports', watch: 'WATCH', care: 'Care', more: 'IDs & More' };
@@ -834,12 +882,19 @@ function vScan() {
     <div class="finder"><video id="vid" playsinline muted></video><div class="corners"></div>
       <button class="flip" id="flip" aria-label="Switch camera"><svg viewBox="0 0 24 24"><path d="M20 7h-3l-2-3H9L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M9 13.5a3 3 0 0 1 5.2-2M15 13.5a3 3 0 0 1-5.2 2M14.2 9.6v2h-2M9.8 17.4v-2h2"/></svg><span id="flipL"></span></button>
       <div class="start" id="start"><div><button class="btn gold" id="startBtn">Start scanner</button><p class="note" style="color:#cfe3dc;margin-top:12px">Point the camera at a learner's QR ID</p></div></div></div>
-    <div id="res"><div class="ic">·</div><div><b>Ready</b><span>${esc(DOWS[new Date().getDay()])}, ${esc(niceDate(today()))} · late after ${esc(t12(schedFor(today(), U.scanSec).late))} · dismissal ${esc(t12(schedFor(today(), U.scanSec).dismiss))}${schedEntry(today(), U.scanSec) ? ' · ' + esc(schedEntry(today(), U.scanSec).note || 'special schedule') : ''}</span></div></div>
+    ${Math.abs(CLK.skew) > 180000 ? `<div class="warn"><b>This phone's clock is ${Math.round(Math.abs(CLK.skew) / 60000)} minutes ${CLK.skew > 0 ? 'behind' : 'ahead'}.</b> NARITO uses the school server's time, so scans are still correct. Please turn on automatic date and time.</div>` : ''}
+    <div id="res"><div class="ic">·</div><div><b>Ready</b><span>${esc(DOWS[nowD().getDay()])}, ${esc(niceDate(today()))} · late after ${esc(t12(schedFor(today(), U.scanSec).late))} · dismissal ${esc(t12(schedFor(today(), U.scanSec).dismiss))}${schedEntry(today(), U.scanSec) ? ' · ' + esc(schedEntry(today(), U.scanSec).note || 'special schedule') : ''}</span></div></div>
     <div class="seg" id="modeSeg"><button data-m="arrival">Arrival only</button><button data-m="gate">Gate: in &amp; out</button></div>
     <div class="tiles" id="cnt"></div>
     <div class="card"><div class="row"><select id="scanSec" aria-label="Section">${secOpts(U.scanSec, true)}</select></div>
       <label class="btn ghost" style="display:block;margin-top:8px">Scan with a photo<input type="file" id="shot" accept="image/*" capture="environment" hidden></label>
-      <div style="margin-top:8px"><input type="search" id="find" placeholder="No ID? Type a name to mark present"></div><div id="found"></div></div>`;
+      <div style="margin-top:8px"><input type="search" id="find" placeholder="${A.role === 'scan' ? 'For a handheld QR scanner (optional)' : 'No ID? Type a name to mark present'}"></div><div id="found"></div></div>
+    ${A.role === 'scan' ? `<div class="card scanfoot"><div class="note">Scanner mode${LS.get('devName', '') ? ' · <b>' + esc(LS.get('devName', '')) + '</b>' : ''}. Only scanning is possible on this phone; corrections are made by the adviser or admin.</div>
+      <div class="row" style="margin-top:8px"><button class="btn sm ghost" id="dvRen">Rename scanner</button><button class="btn sm ghost" id="scOut" style="color:var(--coral)">Exit scanner mode</button></div></div>` : ''}`;
+  if (A.role === 'scan') {
+    $('#dvRen').onclick = nameDevice;
+    $('#scOut').onclick = () => { if (!confirm((A.queue.length ? A.queue.length + ' scan(s) are not synced yet; they stay on this phone. ' : '') + 'Exit scanner mode?')) return; logout(); };
+  }
   const paintMode = () => document.querySelectorAll('#modeSeg button').forEach(b => b.classList.toggle('on', b.dataset.m === U.mode));
   paintMode();
   document.querySelectorAll('#modeSeg button').forEach(b => b.onclick = () => { U.mode = b.dataset.m; LS.set('mode', U.mode); paintMode(); scanCounters();
@@ -856,6 +911,7 @@ function vScan() {
     if (stuById(id)) { checkIn(id, 'scan'); e.target.value = ''; $('#found').innerHTML = ''; }
   };
   $('#find').oninput = e => {
+    if (A.role === 'scan') return;                     // scanners cannot mark learners present by name
     const q = e.target.value.trim().toLowerCase();
     const hits = q.length < 2 ? [] : roster(U.scanSec, today()).filter(s => coreName(s).toLowerCase().indexOf(q) > -1).slice(0, 6);
     $('#found').innerHTML = hits.length ? '<div class="list" style="margin:8px 0 0">' + hits.map(s =>
@@ -1032,14 +1088,13 @@ async function vToday() {
     <div class="seg">${[['A', 'Absent'], ['L', 'Late'], ['P', 'Present'], ['O', 'In/Out']].map(x => `<button data-t="${x[0]}" class="${U.tab === x[0] ? 'on' : ''}">${x[1]} (${groups[x[0]].length})</button>`).join('')}</div>
     <div class="list">${groups[U.tab].map(x => `<button class="li" data-id="${esc(x.s.id)}">${av(x.s)}<span class="nm">${esc(coreName(x.s))}<small>${esc(x.s.section)}${sub(x)}${x.r && x.r[2] === 'manual' ? ' · manual' : ''}</small></span>${badge(x)}</button>`).join('') || '<div class="li note">Nobody in this list.</div>'}</div>
     <p class="note">Tap a name to correct a status.</p>
-    <div class="row"><button class="btn" id="dPrint" style="flex-basis:100%">Daily report</button><button class="btn ghost" id="dSch">Day schedule</button><button class="btn ghost" id="dNC">${nc ? 'Remove no-class day' : 'No-class day'}</button></div>`;
+    <div class="row"><button class="btn" id="dPrint" style="flex-basis:100%">Daily report</button>${can('admin') ? `<button class="btn ghost" id="dSch">Day schedule</button><button class="btn ghost" id="dNC">${nc ? 'Remove no-class day' : 'No-class day'}</button>` : ''}</div>`;
   $('#dSec').onchange = e => { U.sec = e.target.value; vToday(); };
   $('#dDate').onchange = async e => { U.date = e.target.value || today(); await ensure(U.date, U.date); vToday(); };
   document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { U.tab = b.dataset.t; vToday(); });
   document.querySelectorAll('#view .list button').forEach(b => b.onclick = () => editStatus(b.dataset.id, d));
   $('#dPrint').onclick = () => printDaily(U.sec, d);
-  $('#dNC').onclick = () => noClass(d, nc);
-  $('#dSch').onclick = () => daySchedule(d);
+  if (can('admin')) { $('#dNC').onclick = () => noClass(d, nc); $('#dSch').onclick = () => daySchedule(d); }
 }
 function editStatus(id, d) {
   const s = stuById(id), r = (A.rec[d] || {})[id], inSchool = r && r[0] !== 'E';
@@ -1196,7 +1251,7 @@ async function vReports() {
   showSf2();
 }
 async function makeSf2() {
-  if (!navigator.onLine) return toast('SF2 needs internet (it is written into your Google Sheet).');
+  if (!navigator.onLine) return toast('SF2 needs internet (it is written into the school database).');
   if (A.queue.length) { toast('Syncing scans first…'); await sync(); if (A.queue.length) return toast('Some scans are still waiting to sync. Try again.'); }
   const b = $('#rSf2'); b.disabled = true; b.textContent = 'Building SF2…';
   try { U.sf2 = await call('apiSf2', U.sec, U.ym); showSf2(); toast('SF2 is ready.'); }
@@ -1205,7 +1260,7 @@ async function makeSf2() {
 }
 function showSf2() {
   const x = U.sf2, el = $('#sf2box'); if (!el || !x) return;
-  el.innerHTML = `<div class="card" style="margin-top:12px;border-color:#a9d8c5;background:var(--mint)"><b>${esc(x.sheet)}</b><div class="note" style="margin:2px 0 10px">Saved as a tab in your Google Sheet, ready for signature.</div>
+  el.innerHTML = `<div class="card" style="margin-top:12px;border-color:#a9d8c5;background:var(--mint)"><b>${esc(x.sheet)}</b><div class="note" style="margin:2px 0 10px">Saved in the school database, ready for signature.</div>
     <div class="row"><a class="btn sm" href="${esc(x.pdf)}" target="_blank" rel="noopener">PDF</a><a class="btn sm ghost" href="${esc(x.xlsx)}" target="_blank" rel="noopener">Excel</a><a class="btn sm ghost" href="${esc(x.url)}" target="_blank" rel="noopener">Open sheet</a></div></div>`;
 }
 
@@ -1348,7 +1403,7 @@ function printCerts(list, p, W) {
       ? `for arriving early on <b>${s.early}</b> of <b>${s.present}</b> school days attended, with an average arrival time of <b>${esc(hmOf(s.avgArr))}</b>`
       : `for keeping a perfect time record — present on all <b>${s.present}</b> class days, never late, and never leaving class`;
     return `<div class="cert"><div class="cin">
-      <div class="clh">${logo('logo-deped.png')}<div><div>Republic of the Philippines · Department of Education</div><div>${esc(S.regionName || S.region)} · Schools Division of ${esc(S.division)}</div><b>${esc(S.school)}</b></div>${logo('logo-school.png')}</div>
+      <div class="clh">${logo(S.logoL || 'logo-deped.png')}<div><div>Republic of the Philippines · Department of Education</div><div>${esc(S.regionName || S.region)} · Schools Division of ${esc(S.division)}</div><b>${esc(S.school)}</b></div>${S.logoR ? logo(S.logoR) : ''}</div>
       <div class="ctitle">Certificate of Recognition</div><div class="csub">is proudly presented to</div>
       <div class="cname">${esc(s.s.first + ' ' + (s.s.middle && s.s.middle !== '-' ? s.s.middle.charAt(0) + '. ' : '') + s.s.last)}</div>
       <div class="csub">${esc([i.grade, s.section].filter(Boolean).join(' — '))}</div>
@@ -1383,7 +1438,7 @@ async function vCare() {
     <div class="tiles"><div class="tile a"><b>${by('home').length}</b><span>Home visit</span></div><div class="tile l"><b>${by('counsel').length}</b><span>Counseling</span></div><div class="tile p"><b>${by('monitor').length}</b><span>Monitor</span></div></div>
     <button class="btn" id="cPrint" style="width:100%">Intervention report</button>
     ${['home', 'counsel', 'monitor'].map(t => by(t).length ? `<h3>${TIERS[t][1]}</h3>` + by(t).map(card).join('') : '').join('')}
-    ${flagged.length ? '' : '<div class="card" style="margin-top:12px"><b>No learner needs an intervention for this period.</b><div class="note">Everyone is within the attendance limits set in Settings.</div></div>'}`;
+    ${flagged.length ? '' : '<div class="card" style="margin-top:12px"><b>No learner needs an intervention for this period.</b><div class="note">Everyone is within the limits in Manage → Care and WATCH rules.</div></div>'}`;
   bindPeriod(vCare);
   $('#cPrint').onclick = () => printCare(U.sec, p, flagged);
   document.querySelectorAll('.care button').forEach(b => b.onclick = () => logAction(r.students.find(s => s.id === b.dataset.id)));
@@ -1400,36 +1455,343 @@ function logAction(s) {
 }
 
 /* ───────── MORE ───────── */
+function logout() { LS.set('pin', ''); LS.set('phSince', ''); PDB.clear().catch(() => {}).then(() => location.reload()); }
+const errMsg = e => String(e && e.message || e).replace(/^NOT_ALLOWED: /, '').replace(/^network: .*/, 'No connection to the school database. Try again.');
+async function adminCall(fn, ...args) {
+  if (!navigator.onLine) throw new Error('This needs internet');
+  const r = await call(fn, ...args);
+  if (r && r.settings && r.role) { A.boot = r; A.secT = null; LS.set('boot', A.boot); if (r.settings.school) LS.set('schoolName', r.settings.school); }
+  return r;
+}
+/* Generic form in the bottom sheet. fields: [{k,label,type,opts,ph,full,help,list}] */
+function formSheet(o) {
+  const v = o.values || {};
+  const field = f => {
+    const id = 'f_' + f.k, val = v[f.k] == null ? '' : v[f.k];
+    let inp;
+    if (f.type === 'select') inp = `<select id="${id}">${f.opts.map(x => { const val2 = Array.isArray(x) ? x[0] : x, lab = Array.isArray(x) ? x[1] : (x || '—'); return `<option value="${esc(val2)}" ${String(val2) === String(val) ? 'selected' : ''}>${esc(lab)}</option>`; }).join('')}</select>`;
+    else if (f.type === 'textarea') inp = `<textarea id="${id}" rows="${f.rows || 3}" placeholder="${esc(f.ph || '')}">${esc(val)}</textarea>`;
+    else inp = `<input id="${id}" type="${f.type || 'text'}" value="${esc(val)}" placeholder="${esc(f.ph || '')}"${f.list ? ` list="${f.list}"` : ''}${f.type === 'password' || f.type === 'number' ? ' inputmode="numeric"' : ''} autocomplete="off">`;
+    return `<label class="fld${f.full ? ' full' : ''}"><span>${esc(f.label)}</span>${inp}${f.help ? `<small>${esc(f.help)}</small>` : ''}</label>`;
+  };
+  sheet(`<h4>${esc(o.title)}</h4>${o.note ? `<div class="note">${o.note}</div>` : ''}${o.top || ''}
+    <div class="form">${o.fields.map(field).join('')}</div>${o.bottom || ''}
+    <div class="opt"><button class="btn" id="fSave">${esc(o.saveLabel || 'Save')}</button>${o.danger ? `<button class="btn ghost" id="fDanger" style="color:var(--coral)">${esc(o.danger.label)}</button>` : ''}${o.back ? '<button class="btn ghost" id="fBack">Back</button>' : ''}</div>`);
+  const read = () => { const out = {}; o.fields.forEach(f => { out[f.k] = $('#f_' + f.k).value.trim(); }); return out; };
+  $('#fSave').onclick = async () => {
+    const b = $('#fSave'), t = b.textContent; b.disabled = true; b.textContent = 'Saving…';
+    try { await o.save(read()); } catch (e) { toast('Could not save: ' + errMsg(e)); }
+    b.disabled = false; b.textContent = t;
+  };
+  if (o.danger) $('#fDanger').onclick = () => o.danger.fn(read());
+  if (o.back) $('#fBack').onclick = o.back;
+  if (o.ready) o.ready();
+}
+
+/* ───────── MANAGE (admin) / MORE (teacher) ───────── */
 function vMore() {
-  const S = A.boot.settings, nc = Object.keys(A.boot.noClass).sort().reverse();
-  $('#view').innerHTML = `<h2>IDs &amp; more</h2>
+  const S = A.boot.settings, B = A.boot, admin = can('admin'), nPh = Object.keys(A.photos || {}).length;
+  const item = (id, icon, title, sub) => `<button class="mi" id="${id}"><span class="mic">${icon}</span><span class="nm">${title}<small>${sub}</small></span><span class="chev">›</span></button>`;
+  const I = {
+    school: '<svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v9h14v-9M9 19v-5h6v5"/></svg>', cal: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+    key: '<svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M14 9l2 2"/></svg>', share: '<svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>',
+    sec: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg>', ppl: '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg>',
+    cam: '<svg viewBox="0 0 24 24"><path d="M20 7h-3l-2-3H9L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg>', qr: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v7h-7"/></svg>',
+    clock: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>', off: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M9 14l6 5M15 14l-6 5"/></svg>',
+    rules: '<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7.5 2.8C19.5 16.4 12 21 12 21z"/></svg>'
+  };
+  let html = `<h2>${admin ? 'Manage' : 'More'}</h2>`;
+  if (admin) {
+    const steps = [
+      ['School profile', !!(S.school && S.schoolId), 'mProf'], ['Admin PIN changed', !B.needsSetup, 'mPins'], ['Scanner PIN set', !!(B.pins && B.pins.scan), 'mPins'],
+      ['Sections added', B.sections.length > 0, 'mSec'], ['Learners added', B.students.length > 0, 'mLrn'], ['Learner photos', nPh > 0, 'mPh'], ['App shared with teachers', !!LS.get('shared', false), 'mShare']];
+    const done = steps.filter(x => x[1]).length;
+    if (done < steps.length) html += `<div class="card gs"><b>Getting started · ${done} of ${steps.length}</b><div class="bar"><i style="width:${Math.round(done / steps.length * 100)}%"></i></div>
+      ${steps.map(x => `<button class="gsi${x[1] ? ' ok' : ''}" data-go="${x[2]}"><span>${x[1] ? '✓' : '○'}</span>${x[0]}</button>`).join('')}</div>`;
+    html += `<h3>School</h3><div class="list">
+      ${item('mProf', I.school, 'School profile', esc(S.school || 'Not set') + (S.schoolId ? ' · ' + esc(S.schoolId) : '') + ' · logos, signatories')}
+      ${item('mTerm', I.cal, 'School year and terms', 'SY ' + esc(S.sy) + ' · Term 1: ' + esc(S.t1s ? niceDate(S.t1s) : '—'))}
+      ${item('mPins', I.key, 'Access and PINs', 'Admin' + (B.pins && B.pins.teacher ? ', Teacher' : '') + (B.pins && B.pins.scan ? ', Scanner' : '') + ' PIN in use')}
+      ${item('mShare', I.share, 'Share NARITO with teachers', 'Setup link and QR — no typing of links')}</div>
+      <h3>Learners</h3><div class="list">
+      ${item('mSec', I.sec, 'Sections', B.sections.length + ' section(s) · adviser, track, strand, times')}
+      ${item('mLrn', I.ppl, 'Learners', B.students.length + ' learner(s) · add, edit, transfer, import a list')}
+      ${item('mPh', I.cam, 'Learner photos', nPh + ' photo(s) · shown when a card is scanned')}
+      ${item('mIds', I.qr, 'QR ID cards', 'Print all, or only new learners')}</div>
+      <h3>Attendance rules</h3><div class="list">
+      ${item('mSch', I.clock, 'School schedule', 'Late after ' + esc(t12(S.late)) + ' · dismissal ' + esc(t12(S.dismiss)) + ' · ' + (B.presets || []).length + ' preset(s)')}
+      ${item('mNC', I.off, 'No-class days', Object.keys(B.noClass).length + ' day(s) · holidays, suspensions')}
+      ${item('mRules', I.rules, 'Care and WATCH rules', 'Home visit after ' + esc(S.hvStreak) + ' absences · early bird ' + esc(S.earlyMin) + ' min before')}</div>`;
+  }
+  html += `<h3>This phone</h3>
     <div class="card" id="instCard" hidden style="border-color:#efd58b;background:var(--goldbg)"><b>Install NARITO as an app</b><div class="note" style="margin:2px 0 10px">Get its own icon on the home screen. It opens full screen and works with no signal.</div>
       <button class="btn gold" id="instM" style="width:100%">⤓ Install NARITO</button></div>
-    <div class="card"><b>QR ID cards</b><div class="note" style="margin:2px 0 10px">One card per learner with name, section and personal QR. Print all, or only new learners. Existing cards never change.</div>
-      <div class="row"><select id="qSec" aria-label="Section">${secOpts(U.sec === 'ALL' ? '' : U.sec, false)}</select><button class="btn" id="qGo">Make ID cards</button></div></div>
-    <div class="card"><b>Learner photos</b><div class="note" style="margin:2px 0 10px">Shown when a card is scanned, so you can check that the learner holding it is the owner. ${Object.keys(A.photos || {}).length} photo(s) on this phone.</div>
-      <div class="row"><select id="phSec" aria-label="Section">${secOpts(U.sec === 'ALL' ? '' : U.sec, false)}</select><button class="btn" id="phGo">Take photos</button></div></div>
-    <div class="card"><b>School schedule</b><div class="note" style="margin:2px 0 10px">Regular: late after ${esc(t12(S.late))}, dismissal ${esc(t12(S.dismiss))}. ${A.boot.sections.filter(s => s.late || s.dismiss).length} section(s) with their own times · ${(A.boot.presets || []).length} preset(s).</div>
-      <button class="btn ghost" id="mSch" style="width:100%">Edit school schedule</button></div>
-    <div class="card"><b>No-class days</b><div class="note" style="margin:2px 0 10px">Holidays and suspensions are left out of every report.</div>
-      <div class="row"><input type="date" id="nDate" value="${today()}" aria-label="Date"><button class="btn ghost" id="nAdd">Add</button></div>
-      ${nc.length ? '<div style="margin-top:10px">' + nc.map(d => `<div class="row" style="padding:6px 0;border-top:1px solid var(--line)"><span><b>${esc(niceDate(d))}</b><br><span class="note">${esc(A.boot.noClass[d])}</span></span><button class="btn sm ghost" data-d="${d}">Remove</button></div>`).join('') + '</div>' : ''}</div>
-    <div class="card"><b>Data</b><div class="note" style="margin:2px 0 10px">${A.boot.students.length} learners · ${A.boot.sections.length} sections · ${A.queue.length} scan(s) waiting to sync</div>
-      <div class="row"><button class="btn ghost" id="mSync">Sync now</button><button class="btn ghost" id="mRef">Refresh learner list</button></div>
-      ${S.sheetUrl ? `<a class="btn ghost" style="display:block;margin-top:8px" href="${esc(S.sheetUrl)}" target="_blank" rel="noopener">Open the Google Sheet</a>` : ''}</div>
-    <div class="card"><b>${esc(S.school)}</b><div class="note">SY ${esc(S.sy)}<br>School Head: ${esc(S.principal || '—')} · LIS Coordinator: ${esc(S.lis || '—')}</div>
+    <div class="card"><b>Data</b><div class="note" style="margin:2px 0 10px">${B.students.length} learners · ${B.sections.length} sections · ${A.queue.length} scan(s) waiting to sync</div>
+      <div class="row"><button class="btn ghost" id="mSync">Sync now</button><button class="btn ghost" id="mRef">Refresh from school</button></div>
+      ${admin && S.sheetUrl ? `<a class="note" style="display:block;margin-top:10px;text-align:center" href="${esc(S.sheetUrl)}" target="_blank" rel="noopener">View the database (Google Sheet) — no editing needed there</a>` : ''}</div>
+    <div class="card"><b>${esc(S.school || 'NARITO')}</b><div class="note">Signed in as <b>${{ admin: 'Admin', teacher: 'Teacher', scan: 'Scanner' }[A.role]}</b> · SY ${esc(S.sy)}<br>School Head: ${esc(S.principal || '—')} · LIS Coordinator: ${esc(S.lis || '—')}</div>
       <button class="btn ghost" id="mOut" style="width:100%;margin-top:10px">Log out</button></div>
-    <p class="note" style="text-align:center">${APP_V} · NARITO works without internet once opened. Keep this page open while scanning offline; scans sync by themselves when the signal returns.</p>
+    <p class="note" style="text-align:center">${APP_V} · NARITO works without internet once opened. Scans sync by themselves when the signal returns.</p>
     <p class="note" style="text-align:center;margin-top:14px"><b style="color:var(--ink);letter-spacing:.1em">NARITO</b> · <i>Bawat pagdalo, binibilang. Bawat pagliban, tinutugunan.</i><br>Developed by <b style="color:var(--ink)">Joy P. Bacala</b>, Teacher I · Samal Senior High School</p>`;
-  $('#qGo').onclick = () => pickIds($('#qSec').value);
-  $('#mSch').onclick = schoolSchedule;
-  $('#phGo').onclick = () => photoManager($('#phSec').value);
+  $('#view').innerHTML = html;
+  if (admin) {
+    const on = (id, f) => { const e = $('#' + id); if (e) e.onclick = f; };
+    on('mProf', editProfile); on('mTerm', editTerms); on('mPins', editPins); on('mShare', shareApp);
+    on('mSec', manageSections); on('mLrn', () => manageLearners('')); on('mPh', () => pickSection('Learner photos', photoManager)); on('mIds', () => pickSection('QR ID cards', pickIds));
+    on('mSch', schoolSchedule); on('mNC', manageNoClass); on('mRules', editRules);
+    document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { const t = $('#' + b.dataset.go); if (t) t.click(); });
+  }
   $('#instM').onclick = installApp; showInstall();
-  $('#nAdd').onclick = () => noClass($('#nDate').value, false);
-  document.querySelectorAll('[data-d]').forEach(b => b.onclick = () => noClass(b.dataset.d, true));
   $('#mSync').onclick = () => $('#pill').click();
-  $('#mRef').onclick = async () => { try { A.boot = await call('apiBoot'); A.secT = null; LS.set('boot', A.boot); await syncPhotos(); toast('Learner list and photos updated.'); vMore(); } catch (e) { toast('Needs internet.'); } };
-  $('#mOut').onclick = () => { if (A.queue.length && !confirm(A.queue.length + ' scan(s) are not synced yet. They stay on this phone. Log out anyway?')) return; LS.set('pin', ''); LS.set('phSince', ''); PDB.clear().catch(() => {}).then(() => location.reload()); };
+  $('#mRef').onclick = async () => { try { A.boot = await call('apiBoot'); A.secT = null; LS.set('boot', A.boot); await syncPhotos(); toast('Updated from the school database.'); vMore(); } catch (e) { toast('Needs internet.'); } };
+  $('#mOut').onclick = () => { if (A.queue.length && !confirm(A.queue.length + ' scan(s) are not synced yet. They stay on this phone. Log out anyway?')) return; logout(); };
+}
+function pickSection(title, fn) {
+  if (!A.boot.sections.length) return toast('Add a section first (Manage → Sections).');
+  sheet(`<h4>${esc(title)}</h4><div class="note">Choose a section.</div><div class="list" style="margin-top:10px">${A.boot.sections.map(s => `<button class="li" data-s="${esc(s.name)}"><span class="nm">${esc(s.name)}<small>${esc(s.grade)} · ${A.boot.students.filter(x => x.section === s.name).length} learners</small></span><span class="chev">›</span></button>`).join('')}</div>`);
+  document.querySelectorAll('#sheet [data-s]').forEach(b => b.onclick = () => fn(b.dataset.s));
+}
+
+/* first sign-in with the default Admin PIN, or no school name yet */
+function setupWizard() {
+  const S = A.boot.settings;
+  formSheet({
+    title: 'Set up NARITO for your school',
+    note: 'Takes two minutes. Everything can be changed later in Manage. <b>The Admin PIN 123456 must be replaced</b> before anyone else uses the app.',
+    values: S,
+    fields: [
+      { k: 'school', label: 'School name', full: true, ph: 'e.g. Samal Senior High School' }, { k: 'schoolId', label: 'School ID', ph: '6 digits' }, { k: 'sy', label: 'School year', ph: '2026 - 2027' },
+      { k: 'district', label: 'District' }, { k: 'division', label: 'Schools Division of…', ph: 'e.g. Island Garden City of Samal' },
+      { k: 'region', label: 'Region (SF2)', ph: 'e.g. Region XI' }, { k: 'regionName', label: 'Region (letterhead)', ph: 'e.g. Davao Region' },
+      { k: 'principal', label: 'School Head', full: true },
+      { k: 'pinA', label: 'New Admin PIN', type: 'password', ph: '6 to 12 digits', help: 'Only for the admin. Opens everything.' }, { k: 'pinA2', label: 'Type it again', type: 'password' },
+      { k: 'pinS', label: 'Scanner PIN (optional)', type: 'password', ph: '4 to 12 digits', help: 'For gate scanners: scan only.' }
+    ],
+    saveLabel: 'Save and continue',
+    save: async v => {
+      if (!v.school) throw new Error('School name is required');
+      const keepPin = !A.boot.needsSetup || A.pin !== '123456';
+      if (!keepPin || v.pinA) {
+        if (!/^\d{6,12}$/.test(v.pinA) || v.pinA === '123456') throw new Error('New Admin PIN: 6 to 12 digits, not 123456');
+        if (v.pinA !== v.pinA2) throw new Error('The two Admin PINs are not the same');
+      }
+      if (v.pinS && !/^\d{4,12}$/.test(v.pinS)) throw new Error('Scanner PIN: 4 to 12 digits');
+      await adminCall('apiSaveSettings', { school: v.school, schoolId: v.schoolId, sy: v.sy, district: v.district, division: v.division, region: v.region, regionName: v.regionName, principal: v.principal });
+      if (v.pinA || v.pinS) {
+        await call('apiSetPins', { admin: v.pinA || '', scan: v.pinS || '' });
+        if (v.pinA) { A.pin = v.pinA; LS.set('pin', v.pinA); }
+      }
+      await adminCall('apiBoot');
+      closeSheet(); vMore();
+      toast('Your school is set up. Next: add sections and learners.');
+    }
+  });
+}
+
+function editProfile() {
+  const S = A.boot.settings, logos = { logoL: S.logoL, logoR: S.logoR };
+  const logoBox = (k, label) => `<div class="lg"><img id="pv_${k}" src="${esc(logos[k] || (k === 'logoL' ? 'logo-deped.png' : ''))}" alt="" onerror="this.style.visibility='hidden'"><div><b>${label}</b><div class="row" style="margin-top:6px">
+    <button class="btn sm ghost" data-up="${k}">Upload</button><button class="btn sm ghost" data-rm="${k}" style="color:var(--coral)">Remove</button></div></div></div>`;
+  formSheet({
+    title: 'School profile', note: 'Used on every report, the SF2, certificates and ID cards.', values: S,
+    top: `<div class="lgs">${logoBox('logoL', 'Left logo (DepEd seal)')}${logoBox('logoR', 'Right logo (school logo)')}</div><input type="file" id="lgIn" accept="image/*" hidden>`,
+    fields: [
+      { k: 'school', label: 'School name', full: true }, { k: 'schoolId', label: 'School ID' }, { k: 'sy', label: 'School year' },
+      { k: 'district', label: 'District' }, { k: 'division', label: 'Schools Division of…' }, { k: 'region', label: 'Region (SF2)' }, { k: 'regionName', label: 'Region (letterhead)' },
+      { k: 'address', label: 'School address', full: true }, { k: 'principal', label: 'School Head', full: true }, { k: 'lis', label: 'LIS Coordinator' }, { k: 'watch', label: 'WATCH Coordinator' },
+      { k: 'idPrefix', label: 'Student ID prefix', help: 'New IDs look like PREFIX-0001. Existing IDs never change.' }
+    ],
+    save: async v => { Object.assign(v, logos); await adminCall('apiSaveSettings', v); closeSheet(); vMore(); toast('School profile saved.'); },
+    ready: () => {
+      let target = '';
+      document.querySelectorAll('#sheet [data-up]').forEach(b => b.onclick = () => { target = b.dataset.up; $('#lgIn').value = ''; $('#lgIn').click(); });
+      document.querySelectorAll('#sheet [data-rm]').forEach(b => b.onclick = () => { logos[b.dataset.rm] = ''; $('#pv_' + b.dataset.rm).style.visibility = 'hidden'; });
+      $('#lgIn').onchange = async e => {
+        const f = e.target.files[0]; if (!f || !target) return;
+        try { logos[target] = await logoData(f); const i = $('#pv_' + target); i.src = logos[target]; i.style.visibility = 'visible'; toast('Logo ready — tap Save.'); }
+        catch (x) { toast('Could not read that picture.'); }
+      };
+    }
+  });
+}
+/* Logo → small PNG (keeps transparency); falls back to JPEG on white if still too big for one cell. */
+async function logoData(file) {
+  const img = await createImageBitmap(file);
+  for (const size of [240, 200, 160, 120]) {
+    const k = Math.min(1, size / Math.max(img.width, img.height)), c = document.createElement('canvas');
+    c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+    const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(img, 0, 0, c.width, c.height);
+    let u = c.toDataURL('image/png');
+    if (u.length < 45000) return u;
+    x.globalCompositeOperation = 'destination-over'; x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+    u = c.toDataURL('image/jpeg', 0.85);
+    if (u.length < 45000) return u;
+  }
+  throw new Error('too big');
+}
+function editTerms() {
+  formSheet({
+    title: 'School year and terms', note: 'Dates decide which term a month belongs to, and the whole-year reports.', values: A.boot.settings,
+    fields: [{ k: 'sy', label: 'School year', full: true, ph: '2026 - 2027' },
+      { k: 't1s', label: 'Term 1 starts', type: 'date' }, { k: 't1e', label: 'Term 1 ends', type: 'date' }, { k: 't2s', label: 'Term 2 starts', type: 'date' }, { k: 't2e', label: 'Term 2 ends', type: 'date' },
+      { k: 't3s', label: 'Term 3 starts', type: 'date' }, { k: 't3e', label: 'Term 3 ends', type: 'date' },
+      { k: 'cutoff', label: 'Enrolment cut-off', type: 'date', full: true, help: 'First Friday of the school year — used in the SF2 Summary box.' }],
+    save: async v => { await adminCall('apiSaveSettings', v); closeSheet(); vMore(); toast('School year saved.'); }
+  });
+}
+function editRules() {
+  const n = (k, label, help) => ({ k, label, type: 'number', help });
+  formSheet({
+    title: 'Care and WATCH rules', note: 'When NARITO suggests monitoring, counseling or a home visit, and who counts as an early bird.', values: A.boot.settings,
+    fields: [n('hvStreak', 'Home visit: absences in a row'), n('hvRate', 'Home visit: % of days absent'), n('cStreak', 'Counseling: absences in a row'), n('cRate', 'Counseling: % of days absent'),
+      n('cTardy', 'Counseling: times late'), n('cCut', 'Counseling: times cutting'), n('mAbs', 'Monitor: absences'), n('mTardy', 'Monitor: times late'), n('mCut', 'Monitor: times cutting'),
+      n('earlyMin', 'Early bird: minutes before late-after', 'With late-after 7:30 and 15 minutes, early birds arrive by 7:15.')],
+    save: async v => { await adminCall('apiSaveSettings', v); closeSheet(); vMore(); toast('Rules saved.'); }
+  });
+}
+function editPins() {
+  const P = A.boot.pins || {};
+  formSheet({
+    title: 'Access and PINs',
+    note: `<b>Admin</b>: everything, including Manage. <b>Teacher</b>: Scan, Daily, Reports, WATCH and Care. <b>Scanner</b>: scanning only — for gate phones, so learners cannot change anything.<br>
+      Now in use: Admin${P.teacher ? ', Teacher' : ''}${P.scan ? ', Scanner' : ''}. Leave a box blank to keep that PIN.`,
+    fields: [{ k: 'admin', label: 'New Admin PIN', type: 'password', ph: '6–12 digits' }, { k: 'admin2', label: 'Type it again', type: 'password' },
+      { k: 'teacher', label: 'New Teacher PIN', type: 'password', ph: '4–12 digits' }, { k: 'scan', label: 'New Scanner PIN', type: 'password', ph: '4–12 digits' }],
+    bottom: `${P.teacher ? '<label class="pick" style="border:0"><input type="checkbox" id="clT">Turn off the Teacher PIN</label>' : ''}${P.scan ? '<label class="pick" style="border:0"><input type="checkbox" id="clS">Turn off the Scanner PIN</label>' : ''}
+      <div class="note">Changing a PIN signs out the phones that used the old one the next time they connect.</div>`,
+    save: async v => {
+      if (v.admin && v.admin !== v.admin2) throw new Error('The two Admin PINs are not the same');
+      const o = { admin: v.admin, teacher: v.teacher, scan: v.scan, clearTeacher: !!($('#clT') && $('#clT').checked), clearScan: !!($('#clS') && $('#clS').checked) };
+      await call('apiSetPins', o);
+      if (v.admin) { A.pin = v.admin; LS.set('pin', v.admin); }
+      await adminCall('apiBoot'); closeSheet(); vMore(); toast('PINs saved.');
+    }
+  });
+}
+function shareApp() {
+  const link = setupLink(), S = A.boot.settings;
+  let qr = '';
+  try { const q = qrcode(0, 'M'); q.addData(link); q.make(); qr = q.createDataURL(6, 12); } catch (e) {}
+  LS.set('shared', true);
+  sheet(`<h4>Share NARITO with teachers</h4><div class="note">Teachers and scanners open this link (or scan the QR with the phone camera). NARITO opens already connected to <b>${esc(S.school)}</b> — then they install it and type the PIN you give them.</div>
+    ${qr ? `<img src="${qr}" alt="Setup QR" style="display:block;width:220px;margin:14px auto;image-rendering:pixelated">` : '<div class="warn" style="margin-top:12px">The QR maker needs internet once. The link below works anyway.</div>'}
+    <div class="lnk">${esc(link)}</div>
+    <div class="opt"><button class="btn" id="shC">Copy link</button><button class="btn ghost" id="shP">Print a setup poster</button></div>`);
+  $('#shC').onclick = async () => { try { await navigator.clipboard.writeText(link); toast('Link copied. Paste it in your group chat.'); } catch (e) { prompt('Copy this link:', link); } };
+  $('#shP').onclick = () => { closeSheet(); paper(`${docHead('Get NARITO on your phone', 'ALL', 'School Year ' + S.sy)}
+    <div style="text-align:center;margin-top:18px">${qr ? `<img src="${qr}" style="width:300px;image-rendering:pixelated">` : ''}<div style="font-size:13px;margin-top:8px;word-break:break-all">${esc(link)}</div></div>
+    <h2>Steps</h2><ol style="font-size:13px;line-height:1.8"><li>Scan the QR with your phone camera, or open the link in Chrome (Android) or Safari (iPhone).</li><li>Tap <b>Install NARITO</b> (or ⋮ → Install app / Share → Add to Home Screen).</li><li>Open NARITO from your home screen and type the PIN the admin gave you.</li></ol>
+    <h2>Which PIN?</h2><table><tr><th class="n">PIN</th><th class="n">Who</th><th class="n">What it opens</th></tr><tr><td class="n">Scanner</td><td class="n">Teachers on gate duty</td><td class="n">Scanning only</td></tr><tr><td class="n">Teacher</td><td class="n">Advisers and teachers</td><td class="n">Scan, Daily, Reports, WATCH, Care</td></tr><tr><td class="n">Admin</td><td class="n">NARITO administrator</td><td class="n">Everything, including Manage</td></tr></table>
+    <div class="sub" style="margin-top:10px">Never write a PIN on this poster.</div>`); };
+}
+
+/* ───────── sections ───────── */
+function manageSections() {
+  const B = A.boot;
+  sheet(`<h4>Sections</h4><div class="note">Each learner belongs to one section. Times left blank follow the school schedule.</div>
+    <button class="btn" id="sAdd" style="width:100%;margin-top:12px">+ Add a section</button>
+    <div class="list" style="margin-top:10px">${B.sections.map(s => `<button class="li" data-s="${esc(s.name)}"><span class="nm">${esc(s.name)}<small>${esc([s.grade, s.track + (s.strand ? ' — ' + s.strand : '')].filter(Boolean).join(' · '))}<br>Adviser: ${esc(s.adviser || '—')} · ${B.students.filter(x => x.section === s.name).length} learners${s.late || s.dismiss ? ' · ' + esc(t12(s.late || B.settings.late)) + '–' + esc(t12(s.dismiss || B.settings.dismiss)) : ''}</small></span><span class="chev">›</span></button>`).join('') || '<div class="li note">No sections yet.</div>'}</div>`);
+  $('#sAdd').onclick = () => editSection(null);
+  document.querySelectorAll('#sheet [data-s]').forEach(b => b.onclick = () => editSection(B.sections.find(s => s.name === b.dataset.s)));
+}
+function editSection(sec) {
+  const n = sec ? A.boot.students.filter(x => x.section === sec.name).length : 0;
+  formSheet({
+    title: sec ? 'Edit section' : 'Add a section', values: sec || { grade: 'Grade 11' },
+    top: '<datalist id="trk"><option>Academic Track</option><option>Technical-Vocational-Livelihood Track</option><option>Technical-Professional Track</option><option>Sports Track</option><option>Arts and Design Track</option></datalist>',
+    fields: [{ k: 'name', label: 'Section name', full: true, ph: 'e.g. AMENITY' }, { k: 'grade', label: 'Grade level', type: 'select', opts: ['Grade 11', 'Grade 12'] },
+      { k: 'adviser', label: 'Class adviser' }, { k: 'track', label: 'Track', full: true, list: 'trk' }, { k: 'strand', label: 'Strand', ph: 'e.g. HUMSS, HE' },
+      { k: 'course', label: 'Course (TVL only)', ph: 'e.g. Cookery (NC II)' }, { k: 'late', label: 'Late after (own time)', type: 'time', help: 'Blank = school schedule' },
+      { k: 'dismiss', label: 'Dismissal (own time)', type: 'time', help: 'e.g. 4:15 PM for some sections' }],
+    save: async v => { v.name = v.name.toUpperCase(); await adminCall('apiSaveSection', v, sec ? sec.name : ''); toast(sec ? 'Section saved.' : 'Section added.'); manageSections(); vMoreSoft(); },
+    danger: sec ? { label: n ? `Delete (move its ${n} learners first)` : 'Delete section', fn: async () => {
+      if (n) return toast('Move or remove its learners first (Manage → Learners).');
+      if (!confirm('Delete section ' + sec.name + '?')) return;
+      try { await adminCall('apiDeleteSection', sec.name); toast('Section deleted.'); manageSections(); vMoreSoft(); } catch (e) { toast(errMsg(e)); } } } : null,
+    back: manageSections
+  });
+}
+const vMoreSoft = () => { if (U.view === 'more') vMore(); };
+
+/* ───────── learners ───────── */
+const STATUS = s => s.exitType ? s.exitType + (s.exit ? ' ' + s.exit : '') : s.enrollType ? s.enrollType : '';
+function manageLearners(sec, q) {
+  const B = A.boot; sec = sec || ''; q = q || '';
+  const all = B.students.filter(s => (!sec || s.section === sec) && (!q || (coreName(s) + ' ' + s.id + ' ' + (s.lrn || '')).toLowerCase().indexOf(q.toLowerCase()) > -1))
+    .sort((a, b) => coreName(a).localeCompare(coreName(b)));
+  sheet(`<h4>Learners</h4><div class="note">${B.students.length} learner(s). New learners get their Student ID automatically; existing IDs and printed cards never change.</div>
+    <div class="row" style="margin-top:12px"><button class="btn" id="lAdd">+ Add learner</button><button class="btn ghost" id="lImp">Import a list</button></div>
+    <div class="row" style="margin-top:8px"><select id="lSec">${'<option value="">All sections</option>' + B.sections.map(s => `<option ${s.name === sec ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select><input type="search" id="lQ" placeholder="Search name or ID" value="${esc(q)}"></div>
+    <div class="list" style="margin-top:10px">${all.slice(0, 250).map(s => `<button class="li" data-id="${esc(s.id)}">${av(s)}<span class="nm">${esc(coreName(s))}<small>${esc(s.id)} · ${esc(s.section)}${s.sex === 'F' ? ' · F' : ' · M'}</small></span>${STATUS(s) ? `<span class="badge ${s.exitType ? 'b-a' : 'b-e'}">${esc(s.exitType || s.enrollType)}</span>` : '<span class="chev">›</span>'}</button>`).join('') || '<div class="li note">No learners found.</div>'}</div>
+    ${all.length > 250 ? '<div class="note">Showing 250. Choose a section or search to narrow down.</div>' : ''}`);
+  $('#lAdd').onclick = () => editLearner(null, sec);
+  $('#lImp').onclick = () => importLearners(sec);
+  $('#lSec').onchange = e => manageLearners(e.target.value, $('#lQ').value);
+  let tm; $('#lQ').oninput = e => { clearTimeout(tm); tm = setTimeout(() => { manageLearners($('#lSec').value, e.target.value); const i = $('#lQ'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }, 350); };
+  document.querySelectorAll('#sheet [data-id]').forEach(b => b.onclick = () => editLearner(stuById(b.dataset.id), sec));
+}
+function editLearner(s, sec) {
+  if (!A.boot.sections.length) return toast('Add a section first.');
+  formSheet({
+    title: s ? coreName(s) : 'Add a learner', note: s ? `Student ID <b>${esc(s.id)}</b> (in the QR code — never changes)` : 'The Student ID is given automatically when you save.',
+    values: s || { section: sec || A.boot.sections[0].name, sex: 'M' },
+    fields: [{ k: 'last', label: 'Last name' }, { k: 'first', label: 'First name' }, { k: 'middle', label: 'Middle name' }, { k: 'sex', label: 'Sex', type: 'select', opts: [['M', 'Male'], ['F', 'Female']] },
+      { k: 'section', label: 'Section', type: 'select', opts: A.boot.sections.map(x => x.name) }, { k: 'lrn', label: 'LRN', ph: '12 digits (optional)' },
+      { k: 'enroll', label: 'Enrolled on', type: 'date', help: 'Only for late enrolees and transfers in' }, { k: 'enrollType', label: 'Enrolment type', type: 'select', opts: [['', 'Regular'], 'Late Enrolment', 'Transferred In', 'Shifted In'] },
+      { k: 'exit', label: 'Left on', type: 'date', help: 'Only when the learner left' }, { k: 'exitType', label: 'Reason for leaving', type: 'select', opts: [['', '—'], 'Transferred Out', 'Shifted Out', ['NLS', 'No longer in school (NLS)']] },
+      { k: 'remarks', label: 'Remarks (SF2)', full: true, ph: 'e.g. name of school transferred to, NLS reason' },
+      { k: 'guardian', label: 'Parent / guardian' }, { k: 'contact', label: 'Contact number', type: 'tel' }, { k: 'address', label: 'Address', full: true }],
+    save: async v => {
+      if (v.exitType && !v.exit) throw new Error('Add the date the learner left');
+      if (s) v.id = s.id;
+      await adminCall('apiSaveStudent', v); toast(s ? 'Learner saved.' : 'Learner added.'); manageLearners(sec); vMoreSoft();
+    },
+    danger: s ? { label: 'Remove learner', fn: async () => {
+      if (!confirm('Remove ' + coreName(s) + '? Their attendance already recorded stays in the database. If the learner transferred, use “Reason for leaving” instead so the SF2 shows it.')) return;
+      try { await adminCall('apiDeleteStudent', s.id); delete A.photos[s.id]; toast('Learner removed.'); manageLearners(sec); vMoreSoft(); } catch (e) { toast(errMsg(e)); } } } : null,
+    back: () => manageLearners(sec)
+  });
+}
+/* One per line: "LASTNAME, FIRST MIDDLE", optionally starting with the 12-digit LRN, or columns pasted from Excel/LIS (LRN, Last, First, Middle). */
+function parseLearners(text, sex, section) {
+  return text.split(/\r?\n/).map(l => l.trim().replace(/^\d{1,3}[.)]\s+/, '')).filter(Boolean).map(l => {
+    let lrn = '', last = '', first = '', middle = '';
+    if (l.indexOf('\t') > -1) {
+      const c = l.split('\t').map(x => x.trim()).filter(Boolean);
+      if (/^\d{12}$/.test(c[0])) lrn = c.shift();
+      if (c.length >= 2 && c[0].indexOf(',') < 0) { last = c[0]; first = c[1]; middle = c[2] || ''; } else l = c.join(' ');
+    }
+    if (!last) {
+      const m = /^(\d{12})\s+(.*)$/.exec(l); if (m) { lrn = m[1]; l = m[2]; }
+      const p = l.split(','); last = p[0].trim(); first = p.slice(1).join(',').trim();
+    }
+    return { lrn, last, first, middle, sex, section };
+  }).filter(x => x.last && x.first);
+}
+function importLearners(sec) {
+  sheet(`<h4>Import a list of learners</h4><div class="note">Paste one learner per line, e.g. <b>DELA CRUZ, JUAN SANTOS</b>. You can also paste columns copied from Excel or LIS: LRN, last name, first name, middle name. Learners already listed are skipped.</div>
+    <div class="form" style="margin-top:12px"><label class="fld"><span>Section</span><select id="imS">${A.boot.sections.map(s => `<option ${s.name === sec ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select></label>
+      <label class="fld"><span>These learners are</span><select id="imX"><option value="M">Male</option><option value="F">Female</option></select></label>
+      <label class="fld full"><span>List</span><textarea id="imT" rows="9" placeholder="DELA CRUZ, JUAN SANTOS&#10;REYES, ANA MARIE&#10;…"></textarea></label></div>
+    <div class="note" id="imN">0 learners found.</div>
+    <div class="opt"><button class="btn" id="imGo">Import</button><button class="btn ghost" id="imB">Back</button></div>`);
+  const list = () => parseLearners($('#imT').value, $('#imX').value, $('#imS').value);
+  $('#imT').oninput = () => { const l = list(); $('#imN').innerHTML = l.length + ' learner(s) found' + (l[0] ? ` — first: <b>${esc(l[0].last)}, ${esc(l[0].first)}</b>${l[0].lrn ? ' (LRN ' + esc(l[0].lrn) + ')' : ''}` : '') + '.'; };
+  $('#imB').onclick = () => manageLearners(sec);
+  $('#imGo').onclick = async () => {
+    const l = list(); if (!l.length) return toast('Paste at least one name.');
+    const b = $('#imGo'); b.disabled = true; b.textContent = 'Importing…';
+    try { const r = await adminCall('apiImportStudents', l); toast('Added ' + r.imported.added + (r.imported.skipped ? ', skipped ' + r.imported.skipped + ' already listed' : '') + '.'); manageLearners($('#imS') ? $('#imS').value : sec); vMoreSoft(); }
+    catch (e) { b.disabled = false; b.textContent = 'Import'; toast('Could not import: ' + errMsg(e)); }
+  };
+}
+function manageNoClass() {
+  const nc = Object.keys(A.boot.noClass).sort().reverse();
+  sheet(`<h4>No-class days</h4><div class="note">Holidays and suspensions are left out of every report.</div>
+    <div class="row" style="margin-top:12px"><input type="date" id="nDate" value="${today()}" aria-label="Date"><button class="btn" id="nAdd">Add</button></div>
+    <div style="margin-top:10px">${nc.map(d => `<div class="pick"><span style="flex:1"><b>${esc(niceDate(d))}</b><br><span class="note">${esc(A.boot.noClass[d])}</span></span><button class="btn sm ghost" data-d="${d}">Remove</button></div>`).join('') || '<div class="note">None yet.</div>'}</div>`);
+  $('#nAdd').onclick = () => noClass($('#nDate').value, false);
+  document.querySelectorAll('#sheet [data-d]').forEach(b => b.onclick = () => noClass(b.dataset.d, true));
 }
 
 /* ───────── printable reports ───────── */
@@ -1445,9 +1807,9 @@ function docHead(title, sec, period) {
   const S = A.boot.settings, i = sec === 'ALL' ? null : secInfo(sec);
   const logo = f => `<img src="${f}" alt="" onerror="this.outerHTML='<span class=sp></span>'">`;
   const cell = (k, v) => `<div><span>${k}</span>${esc(v || '—')}</div>`;
-  return `<div class="lh">${logo('logo-deped.png')}<div class="tx"><div class="l1">Republic of the Philippines</div><div class="l2">Department of Education</div>
+  return `<div class="lh">${logo(S.logoL || 'logo-deped.png')}<div class="tx"><div class="l1">Republic of the Philippines</div><div class="l2">Department of Education</div>
       <div class="l3">${esc(S.regionName || S.region)}</div><div class="l3">Schools Division of ${esc(S.division)}</div>
-      <div class="l4">${esc(S.school)}</div><div class="l5">${esc(S.address || '')}</div></div>${logo('logo-school.png')}</div>
+      <div class="l4">${esc(S.school)}</div><div class="l5">${esc(S.address || '')}</div></div>${S.logoR ? logo(S.logoR) : '<span class=sp></span>'}</div>
     <h1>${esc(title)}</h1>
     <div class="info">${cell('School ID', S.schoolId)}${cell('School Year', S.sy)}${cell('Period covered', period)}
       ${cell('Grade level and section', i ? [i.grade, i.name].filter(Boolean).join(' — ') : 'All sections')}${cell('Track and strand', i ? i.track + (i.strand ? ' — ' + i.strand : '') : 'All tracks')}${cell('Class adviser', i ? i.adviser : '—')}</div>`;
@@ -1502,7 +1864,7 @@ function printCare(sec, p, flagged) {
 function pickIds(sec) {
   if (!sec) return toast('Choose a section.');
   const list = roster(sec, today()).slice().sort((a, b) => b.id.localeCompare(a.id));
-  if (!list.length) return toast('No learners with a Student ID in ' + sec + '. Check the Students tab, then tap Refresh learner list.');
+  if (!list.length) return toast('No learners with a Student ID in ' + sec + '. Add them in Manage → Learners.');
   sheet(`<h4>ID cards — ${esc(sec)}</h4><div class="note">Newest learners are on top. Tick only the ones you need.</div>
     <div class="row" style="margin:10px 0 4px"><button class="btn sm ghost" id="pA">Select all</button><button class="btn sm ghost" id="pN">Select none</button><span class="note" id="pC" style="text-align:right"></span></div>
     ${list.map(s => `<label class="pick"><input type="checkbox" value="${esc(s.id)}" checked><span style="flex:1">${esc(coreName(s))}</span><span class="note">${esc(s.id)}</span></label>`).join('')}
@@ -1518,7 +1880,7 @@ function printIds(sec, ids) {
   if (!sec) return toast('Choose a section.');
   if (typeof qrcode === 'undefined') return toast('The QR maker did not load. Connect to the internet and reopen the app.');
   const S = A.boot.settings, i = secInfo(sec);
-  if (!roster(sec, today()).length) return toast('No learners with a Student ID in ' + sec + '. Check the Students tab, then tap Refresh learner list.');
+  if (!roster(sec, today()).length) return toast('No learners with a Student ID in ' + sec + '. Add them in Manage → Learners.');
   const cards = roster(sec, today()).filter(s => !ids || ids.indexOf(s.id) > -1).map(s => { const q = qrcode(0, 'M'); q.addData('NARITO:' + s.id); q.make();
     return `<div class="id"><div class="s">${esc(S.school)}</div>${photoOf(s.id) ? `<div class="pq"><img class="pf" src="${photoOf(s.id)}" alt=""><img class="qr" src="${q.createDataURL(6, 10)}" alt=""></div>` : `<img class="qr" src="${q.createDataURL(6, 10)}" alt="">`}<div class="n">${esc(coreName(s))}</div><div class="m">${esc([i.grade, sec].filter(Boolean).join(' · '))}<br>${esc(s.id)} · SY ${esc(S.sy)}</div></div>`; });
   paper(`<div class="ids">${cards.join('')}</div>`);
@@ -1546,7 +1908,15 @@ const DEMO = (function () {
     sy: y + ' - ' + (y + 1), principal: 'School Head Name', lis: 'LIS Coordinator Name', late: '07:45', earlyMin: '15', watch: 'WATCH Coordinator Name', dismiss: '16:00', lunchS: '12:00', lunchE: '13:00', cutMin: '30', regionName: 'Davao Region', address: 'Sitio Pasig, Brgy. Peñaplata, District II, Island Garden City of Samal', t1s: coreAdd(t, -150), t1e: coreAdd(t, -61), t2s: coreAdd(t, -60), t2e: coreAdd(t, 30), t3s: coreAdd(t, 31), t3e: coreAdd(t, 120), cutoff: '' },
     sections: sections, students: students, noClass: {}, sched: {}, presets: [{ name: 'Half day — morning only', late: '', dismiss: '12:00' }, { name: 'Half day — afternoon only', late: '13:00', dismiss: '' }], log: [] };
   return {
-    apiBoot: () => JSON.parse(JSON.stringify(boot)), apiRecords: (a, b) => recs.filter(r => r[0] >= a && r[0] <= b),
+    apiBoot: () => JSON.parse(JSON.stringify(Object.assign(boot, { role: 'admin', pins: { teacher: false, scan: !!boot.scanPin }, serverTime: Date.now() }))),
+    apiSaveSettings: o => { Object.assign(boot.settings, o); return DEMO.apiBoot(); },
+    apiSetPins: o => { if (o.scan) boot.scanPin = 1; return { ok: true }; },
+    apiSaveSection: (o, old) => { const i = boot.sections.findIndex(s => s.name === old); if (i > -1) boot.sections[i] = o; else boot.sections.push(o);
+      if (old && old !== o.name) boot.students.forEach(s => { if (s.section === old) s.section = o.name; }); return DEMO.apiBoot(); },
+    apiDeleteSection: n => { boot.sections = boot.sections.filter(s => s.name !== n); return DEMO.apiBoot(); },
+    apiSaveStudent: o => { if (o.id) Object.assign(boot.students.find(s => s.id === o.id), o); else boot.students.push(Object.assign({ id: 'DEMO-' + (100 + boot.students.length) }, o)); return DEMO.apiBoot(); },
+    apiDeleteStudent: id => { boot.students = boot.students.filter(s => s.id !== id); return DEMO.apiBoot(); },
+    apiImportStudents: l => { l.forEach((o, i) => boot.students.push(Object.assign({ id: 'DEMO-' + (200 + boot.students.length) }, o))); const b = DEMO.apiBoot(); b.imported = { added: l.length, skipped: 0 }; return b; }, apiRecords: (a, b) => recs.filter(r => r[0] >= a && r[0] <= b),
     apiSync: b => { b.forEach(q => { const i = recs.findIndex(r => r[0] === q.d && r[1] === q.id); let r = recs[i];
       if (q.st === 'X') { if (r) recs.splice(i, 1); return; }
       if (!r) { r = [q.d, q.id, q.st || 'P', q.t || '', q.src, !q.mv && q.st !== 'E' && q.t ? 'I' + q.t : '']; recs.push(r); }
@@ -1583,17 +1953,63 @@ async function installApp() {
 }
 $('#instL').onclick = installApp;
 
+/* ───────── which school: setup links, school list, config.js ───────── */
+async function loadSchools() {
+  try { const r = await fetch('schools.json', { cache: 'no-cache' }); const j = await r.json(); SCHOOLS = Array.isArray(j) ? j.filter(s => s && okApi(s.api)) : []; }
+  catch (e) { SCHOOLS = LS.get('schools', []); }
+  LS.set('schools', SCHOOLS);
+}
+function useSchool(api, name, id) {
+  const changed = api !== API;
+  API = api; LS.set('api', api); LS.set('schoolName', name || ''); LS.set('schoolId', id || '');
+  if (changed) { LS.set('pin', ''); LS.set('boot', null); LS.set('recToday', null); LS.set('phSince', ''); PDB.clear().catch(() => {}); }
+  $('#schoolName').textContent = name || 'My school';
+}
+async function connectSchool() {
+  await loadSchools();
+  const q = new URLSearchParams(location.search), qa = q.get('api'), qs = q.get('school');
+  if (qa && okApi(qa)) useSchool(qa.trim(), '', '');
+  else if (qs) { const s = SCHOOLS.find(x => String(x.id) === qs); if (s) useSchool(s.api, s.name, s.id); }
+  if (qa || qs) history.replaceState(null, '', location.pathname);   // keep the address clean
+  if (!API && okApi(LS.get('api', ''))) API = LS.get('api', '');
+  if (!API && okApi(window.NARITO_API)) API = String(window.NARITO_API).trim();
+  if (!API && SCHOOLS.length === 1) useSchool(SCHOOLS[0].api, SCHOOLS[0].name, SCHOOLS[0].id);
+  const known = SCHOOLS.find(s => s.api === API);
+  $('#schoolName').textContent = LS.get('schoolName', '') || (known && known.name) || (API ? 'My school' : 'Choose your school');
+  if (!API) schoolPicker();
+}
+function schoolPicker() {
+  const list = SCHOOLS.slice();
+  if (okApi(window.NARITO_API) && !list.some(s => s.api === String(window.NARITO_API).trim())) list.unshift({ id: '', name: LS.get('schoolName', '') && API === String(window.NARITO_API).trim() ? LS.get('schoolName', '') : 'Default school', api: String(window.NARITO_API).trim() });
+  sheet(`<h4>Choose your school</h4><div class="note">Pick your school, or open the setup link or QR your NARITO admin shared.</div>
+    ${list.length > 4 ? '<input type="search" id="scQ" placeholder="Search school name or ID" style="margin-top:10px">' : ''}
+    <div class="list" id="scL" style="margin-top:10px">${list.map((s, i) => `<button class="li" data-i="${i}"><span class="nm">${esc(s.name)}<small>${esc(s.id ? 'School ID ' + s.id : '')}</small></span>${s.api === API ? '<span class="badge b-p">Current</span>' : ''}</button>`).join('') || '<div class="li note">No schools listed yet.</div>'}</div>
+    <details style="margin-top:6px"><summary class="note" style="cursor:pointer">My school is not listed (admin only)</summary>
+      <div class="opt"><input type="url" id="scU" placeholder="Paste your school's Web app link (ends in /exec)"><button class="btn" id="scGo">Connect</button></div></details>`);
+  const pick = s => { useSchool(s.api, s.name, s.id); closeSheet(); $('#lmsg').textContent = ''; $('#pin').focus(); };
+  document.querySelectorAll('#scL [data-i]').forEach(b => b.onclick = () => pick(list[+b.dataset.i]));
+  if ($('#scQ')) $('#scQ').oninput = e => { const q = e.target.value.toLowerCase(); document.querySelectorAll('#scL [data-i]').forEach(b => { const s = list[+b.dataset.i]; b.hidden = (s.name + ' ' + s.id).toLowerCase().indexOf(q) < 0; }); };
+  $('#scGo').onclick = () => { const u = $('#scU').value.trim(); if (!okApi(u)) return toast('That is not a Web app link. It starts with https://script.google.com and ends in /exec'); pick({ api: u, name: '', id: '' }); };
+}
+$('#schoolBtn').onclick = schoolPicker;
+/* Link (and QR) that opens NARITO already connected to this school — for teachers and scanners. */
+function setupLink() {
+  const base = location.origin + location.pathname.replace(/index\.html$/, '');
+  const S = A.boot.settings, inList = SCHOOLS.find(s => s.api === API);
+  if (inList) return base + '?school=' + encodeURIComponent(inList.id);
+  if (okApi(window.NARITO_API) && API === String(window.NARITO_API).trim()) return base;
+  return base + '?api=' + encodeURIComponent(API);
+}
+
 /* ───────── start ───────── */
 (function () {
   const saved = LS.get('pin', '');
   if (DEMO_MODE) { $('#pin').value = 'demo'; $('#lmsg').textContent = 'Demo mode — sample data only'; }
   showInstall();
-  if (!HAS_GAS && !DEMO_MODE) {
-    if (!API) API = LS.get('api', '');
-    $('#api').hidden = !!API;
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
-  }
-  if (saved) login(saved, true);
+  $('#schoolBtn').hidden = HAS_GAS || DEMO_MODE;
+  if (HAS_GAS || DEMO_MODE) { if (saved) login(saved, true); return; }
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  connectSchool().then(() => { if (saved && API) login(saved, true); });
 })();
 </script>
 </body>

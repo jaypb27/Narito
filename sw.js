@@ -1,7 +1,7 @@
 /* NARITO service worker — lets the app open and scan with no internet.
    Change the version below whenever you upload a new index.html. */
-const VERSION = 'narito-v10';
-const LOCAL = ['./', './index.html', './config.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const VERSION = 'narito-v11';
+const LOCAL = ['./', './index.html', './config.js', './schools.json', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 const REMOTE = [
   './logo-deped.png', './logo-school.png',
   'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js',
