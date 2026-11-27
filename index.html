@@ -66,6 +66,11 @@ header .wrap{display:flex;align-items:center;gap:12px;padding:12px 16px}
 header .brand{font-size:18px;line-height:1.1}
 header .hb{min-width:0} header .tag{font-size:11px;line-height:1.25;color:#ffd98a}
 header .rc{margin-left:8px;font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:2px 6px;border-radius:6px;background:rgba(255,255,255,.14);color:#ffd98a;vertical-align:3px}
+#pastBar{background:#274c8f;color:#fff;font-size:13px;position:sticky;top:0;z-index:30}
+#pastBar .wrap{display:flex;align-items:center;gap:10px;padding:8px 16px}#pastBar span{flex:1;line-height:1.3}
+#pastBar button{background:#fff;color:#274c8f;border:0;border-radius:10px;padding:7px 10px;font:700 12px/1.1 inherit;white-space:nowrap}
+.syb{background:none;border:1px solid var(--line,#d9e3df);border-radius:10px;padding:6px 10px;font:700 12px inherit;color:var(--ink);margin:-4px 0 10px}
+.yr{margin:8px 0;padding:10px 12px}.yr select,.yr input{margin-top:6px}
 header .rc:empty{display:none} header .rc.scan{background:var(--gold);color:var(--ink)}
 #pill{margin-left:auto;font-size:12px;font-weight:700;padding:7px 11px;border-radius:99px;background:rgba(255,255,255,.12);display:flex;gap:6px;align-items:center;white-space:nowrap}
 #pill i{width:8px;height:8px;border-radius:50%;background:#62e0a9}
@@ -273,6 +278,7 @@ body.scanmode nav{display:none} body.scanmode #app{padding-bottom:20px}
     <div class="hb"><div class="brand">NARITO<span class="rc" id="roleChip"></span></div><div class="tag">Bawat pagdalo, binibilang. Bawat pagliban, tinutugunan.</div></div>
     <button id="pill"><i></i><span>Synced</span></button>
   </div></header>
+  <div id="pastBar" hidden></div>
   <main class="wrap" id="view"></main>
   <nav><div class="wrap">
     <button data-v="scan"><svg viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M7 12h10"/></svg>Scan</button>
@@ -567,7 +573,7 @@ function call(fn, ...args) {
   return new Promise((res, rej) => {
     if (DEMO_MODE) { try { res(DEMO[fn](...args)); } catch (e) { rej(e); } return; }
     if (!navigator.onLine) return rej(new Error('offline'));
-    const t = setTimeout(() => rej(new Error('timeout')), 45000);
+    const t = setTimeout(() => rej(new Error('timeout')), fn === 'apiCloseYear' ? 330000 : fn === 'apiArchive' ? 150000 : 45000);
     if (!HAS_GAS) {                                   // hosted app → JSON API of the Apps Script web app
       fetch(API, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({ fn: fn, pin: A.pin, args: args }) })
@@ -599,6 +605,8 @@ async function login(pin, silent) {
   }
   if (!A.boot.sched) A.boot.sched = {};
   A.role = A.boot.role || 'admin';                    // older servers had one PIN = admin
+  const syo = (A.boot.settings && A.boot.settings.syOpened) || '';
+  if (syo !== LS.get('syo', '')) { LS.set('recToday', null); LS.set('syo', syo); }   // a new school year was started
   const t = LS.get('recToday', null);
   if (t && t.d === today()) A.rec[t.d] = t.m;
   applyQueue();
@@ -612,7 +620,7 @@ async function login(pin, silent) {
 /* What each PIN opens: Scanner = Scan only. Teacher = everything except Manage. Admin = everything. */
 function applyRole() {
   document.body.classList.toggle('scanmode', A.role === 'scan');
-  document.querySelectorAll('nav button').forEach(b => { b.hidden = A.role === 'scan' && b.dataset.v !== 'scan'; });
+  document.querySelectorAll('nav button').forEach(b => { b.hidden = (A.role === 'scan' && b.dataset.v !== 'scan') || (!!A.arch && b.dataset.v === 'scan'); });
   const mb = $('nav button[data-v=more]');
   if (mb) mb.lastChild.textContent = A.role === 'admin' ? 'Manage' : 'More';
   const c = $('#roleChip');
@@ -773,6 +781,7 @@ function applyEvent(q) {
 }
 function saveToday() { LS.set('recToday', { d: today(), m: A.rec[today()] || {} }); }
 function record(q) {
+  if (ro()) return;
   q.dev = devLabel();
   applyEvent(q); if (q.d === today()) saveToday();
   A.queue.push(q); LS.set('queue', A.queue); pill(); sync();
@@ -803,6 +812,7 @@ async function sync() {
   if (A.queue.length && navigator.onLine) setTimeout(sync, 1500);
 }
 async function ensure(from, to, force) {
+  if (A.arch) return true;                             // a past school year is loaded whole
   const k = from + '_' + to;
   if (A.loaded[k] && !force) return true;
   try {
@@ -853,7 +863,7 @@ function go(v) {
   } catch (e) { viewError(v, e); }
   scrollTo(0, 0);
 }
-const APP_V = 'NARITO build 2026-11-27';
+const APP_V = 'NARITO build 2026-11-27.2';
 /* Shows WHY a tab could not open (instead of doing nothing), with a safe repair button. */
 function viewError(v, e) {
   const names = { scan: 'Scan', today: 'Daily', reports: 'Reports', watch: 'WATCH', care: 'Care', more: 'IDs & More' };
@@ -878,6 +888,7 @@ document.querySelectorAll('nav button').forEach(b => b.onclick = () => go(b.data
 /* ───────── SCAN ───────── */
 let cam = null, detector = null, scanOn = false, lastCode = '', lastAt = 0, actx = null;
 function vScan() {
+  if (A.arch) { $('#view').innerHTML = `<div class="card" style="margin-top:8px"><b>Scanning is for the current school year.</b><div class="note" style="margin:4px 0 10px">You are viewing SY ${esc(A.arch.sy)}.</div><button class="btn" id="aBk">Back to SY ${esc(A.live.boot.settings.sy)}</button></div>`; $('#aBk').onclick = exitYear; return; }
   $('#view').innerHTML = `
     <div class="finder"><video id="vid" playsinline muted></video><div class="corners"></div>
       <button class="flip" id="flip" aria-label="Switch camera"><svg viewBox="0 0 24 24"><path d="M20 7h-3l-2-3H9L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M9 13.5a3 3 0 0 1 5.2-2M15 13.5a3 3 0 0 1-5.2 2M14.2 9.6v2h-2M9.8 17.4v-2h2"/></svg><span id="flipL"></span></button>
@@ -1087,16 +1098,17 @@ async function vToday() {
     ${c.cut || c.out ? `<p class="note" style="margin:-4px 0 12px"><b style="color:#8a1f66">${c.cut}</b> cutting classes · <b style="color:#274c8f">${c.out}</b> outside now</p>` : ''}
     <div class="seg">${[['A', 'Absent'], ['L', 'Late'], ['P', 'Present'], ['O', 'In/Out']].map(x => `<button data-t="${x[0]}" class="${U.tab === x[0] ? 'on' : ''}">${x[1]} (${groups[x[0]].length})</button>`).join('')}</div>
     <div class="list">${groups[U.tab].map(x => `<button class="li" data-id="${esc(x.s.id)}">${av(x.s)}<span class="nm">${esc(coreName(x.s))}<small>${esc(x.s.section)}${sub(x)}${x.r && x.r[2] === 'manual' ? ' · manual' : ''}</small></span>${badge(x)}</button>`).join('') || '<div class="li note">Nobody in this list.</div>'}</div>
-    <p class="note">Tap a name to correct a status.</p>
-    <div class="row"><button class="btn" id="dPrint" style="flex-basis:100%">Daily report</button>${can('admin') ? `<button class="btn ghost" id="dSch">Day schedule</button><button class="btn ghost" id="dNC">${nc ? 'Remove no-class day' : 'No-class day'}</button>` : ''}</div>`;
+    <p class="note">${A.arch ? 'Past school year — view only.' : 'Tap a name to correct a status.'}</p>
+    <div class="row"><button class="btn" id="dPrint" style="flex-basis:100%">Daily report</button>${can('admin') && !A.arch ? `<button class="btn ghost" id="dSch">Day schedule</button><button class="btn ghost" id="dNC">${nc ? 'Remove no-class day' : 'No-class day'}</button>` : ''}</div>`;
   $('#dSec').onchange = e => { U.sec = e.target.value; vToday(); };
   $('#dDate').onchange = async e => { U.date = e.target.value || today(); await ensure(U.date, U.date); vToday(); };
   document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { U.tab = b.dataset.t; vToday(); });
   document.querySelectorAll('#view .list button').forEach(b => b.onclick = () => editStatus(b.dataset.id, d));
   $('#dPrint').onclick = () => printDaily(U.sec, d);
-  if (can('admin')) { $('#dNC').onclick = () => noClass(d, nc); $('#dSch').onclick = () => daySchedule(d); }
+  if (can('admin') && !A.arch) { $('#dNC').onclick = () => noClass(d, nc); $('#dSch').onclick = () => daySchedule(d); }
 }
 function editStatus(id, d) {
+  if (ro()) return;
   const s = stuById(id), r = (A.rec[d] || {})[id], inSchool = r && r[0] !== 'E';
   sheet(`${photoOf(id) ? `<img class="bigph" src="${photoOf(id)}" alt="" style="max-width:150px;margin:0 0 10px">` : ''}<h4>${esc(coreName(s))}</h4><div class="note">${esc(s.section)} · ${esc(niceDate(d))}${r ? ' · now: ' + ({ P: 'Present', L: 'Late', E: 'Excused' })[r[0]] : ' · now: Absent'}</div>
     ${inSchool && moves(r).length ? `<div class="note" style="margin-top:6px"><b>In/out:</b> ${esc(trail(r))}${dayOf(r, d, s.section).outs ? ' · went out ' + dayOf(r, d, s.section).outs + '× · ' + mins(dayOf(r, d, s.section).minOut) + ' outside during class hours' : ''}${dayOf(r, d, s.section).cut ? ' · <b style="color:#8a1f66">cutting classes</b>' : ''}</div>` : ''}
@@ -1213,10 +1225,11 @@ function monthsIn(p) {
   while (ym <= end && out.length < 14) { out.push(ym); const y = +ym.slice(0, 4), m = +ym.slice(5); ym = m === 12 ? (y + 1) + '-01' : y + '-' + pad(m + 1); }
   return out;
 }
-const periodBar = () => `<div class="row" style="margin-bottom:8px"><select id="pSec" aria-label="Section">${secOpts(U.sec, true)}</select>
+const periodBar = () => `${yearsList().length || A.arch ? `<button class="syb" id="pSy">SY ${esc(A.boot.settings.sy)}${A.arch ? ' (past year)' : ''} ▾</button>` : ''}<div class="row" style="margin-bottom:8px"><select id="pSec" aria-label="Section">${secOpts(U.sec, true)}</select>
   <select id="pPer" aria-label="Period">${[['month', 'Month'], ['t1', 'Term 1'], ['t2', 'Term 2'], ['t3', 'Term 3'], ['sy', 'Whole school year']].map(x => `<option value="${x[0]}" ${U.period === x[0] ? 'selected' : ''}>${x[1]}</option>`).join('')}</select></div>
   ${U.period === 'month' ? `<input type="month" id="pYm" value="${U.ym}" aria-label="Month" style="margin-bottom:12px">` : `<p class="note" style="margin:0 0 12px">${esc(niceDate(period().from))} – ${esc(niceDate(period().to))}</p>`}`;
 function bindPeriod(render) {
+  if ($('#pSy')) $('#pSy').onclick = schoolYears;
   $('#pSec').onchange = e => { U.sec = e.target.value; U.sf2 = null; render(); };
   $('#pPer').onchange = e => { U.period = e.target.value; U.sf2 = null; render(); };
   if ($('#pYm')) $('#pYm').onchange = e => { U.ym = e.target.value || today().slice(0, 7); U.sf2 = null; render(); };
@@ -1252,15 +1265,15 @@ async function vReports() {
 }
 async function makeSf2() {
   if (!navigator.onLine) return toast('SF2 needs internet (it is written into the school database).');
-  if (A.queue.length) { toast('Syncing scans first…'); await sync(); if (A.queue.length) return toast('Some scans are still waiting to sync. Try again.'); }
+  if (A.queue.length && !A.arch) { toast('Syncing scans first…'); await sync(); if (A.queue.length) return toast('Some scans are still waiting to sync. Try again.'); }
   const b = $('#rSf2'); b.disabled = true; b.textContent = 'Building SF2…';
-  try { U.sf2 = await call('apiSf2', U.sec, U.ym); showSf2(); toast('SF2 is ready.'); }
+  try { U.sf2 = await call('apiSf2', U.sec, U.ym, A.arch ? A.arch.id : ''); showSf2(); toast('SF2 is ready.'); }
   catch (e) { toast('Could not build SF2: ' + (e && e.message || e)); }
   b.disabled = false; b.textContent = 'Generate SF2';
 }
 function showSf2() {
   const x = U.sf2, el = $('#sf2box'); if (!el || !x) return;
-  el.innerHTML = `<div class="card" style="margin-top:12px;border-color:#a9d8c5;background:var(--mint)"><b>${esc(x.sheet)}</b><div class="note" style="margin:2px 0 10px">Saved in the school database, ready for signature.</div>
+  el.innerHTML = `<div class="card" style="margin-top:12px;border-color:#a9d8c5;background:var(--mint)"><b>${esc(x.sheet)}</b><div class="note" style="margin:2px 0 10px">${A.arch ? 'Saved in the SY ' + esc(A.arch.sy) + ' archive' : 'Saved in the school database'}, ready for signature.</div>
     <div class="row"><a class="btn sm" href="${esc(x.pdf)}" target="_blank" rel="noopener">PDF</a><a class="btn sm ghost" href="${esc(x.xlsx)}" target="_blank" rel="noopener">Excel</a><a class="btn sm ghost" href="${esc(x.url)}" target="_blank" rel="noopener">Open sheet</a></div></div>`;
 }
 
@@ -1431,7 +1444,7 @@ async function vCare() {
       <p><b>Why:</b> ${esc(s.reasons.join('; '))}.</p><p><b>Suggested action:</b> ${esc(s.action)}</p>
       ${s.s.guardian || s.s.contact || s.s.address ? `<p class="note">${esc([s.s.guardian, s.s.contact, s.s.address].filter(Boolean).join(' · '))}</p>` : ''}
       ${logs.map(l => `<div class="log">✓ ${esc(l.date)} — ${esc(l.type)}${l.notes ? ': ' + esc(l.notes) : ''}</div>`).join('')}
-      <button class="btn sm ghost" data-id="${esc(s.id)}" style="margin-top:10px">Log an action</button></div>`;
+      ${A.arch ? '' : `<button class="btn sm ghost" data-id="${esc(s.id)}" style="margin-top:10px">Log an action</button>`}</div>`;
   };
   $('#view').innerHTML = `<h2>Care list</h2>${periodBar()}
     ${fresh ? '' : '<div class="warn">Offline — based only on attendance stored on this phone.</div>'}
@@ -1444,6 +1457,7 @@ async function vCare() {
   document.querySelectorAll('.care button').forEach(b => b.onclick = () => logAction(r.students.find(s => s.id === b.dataset.id)));
 }
 function logAction(s) {
+  if (ro()) return;
   sheet(`<h4>Log an action</h4><div class="note">${esc(s.name)} · ${esc(s.section)}</div>
     <div class="opt"><select id="laT"><option>Home visitation</option><option>Counseling</option><option>Parent/guardian contacted</option><option>Adviser conference with learner</option><option>Referred to School Head</option></select>
     <textarea id="laN" rows="3" placeholder="Notes: what was found, what was agreed" maxlength="400"></textarea><button class="btn" id="laS">Save</button></div>`);
@@ -1458,6 +1472,7 @@ function logAction(s) {
 function logout() { LS.set('pin', ''); LS.set('phSince', ''); PDB.clear().catch(() => {}).then(() => location.reload()); }
 const errMsg = e => String(e && e.message || e).replace(/^NOT_ALLOWED: /, '').replace(/^network: .*/, 'No connection to the school database. Try again.');
 async function adminCall(fn, ...args) {
+  if (A.arch) throw new Error('Go back to the current school year first');
   if (!navigator.onLine) throw new Error('This needs internet');
   const r = await call(fn, ...args);
   if (r && r.settings && r.role) { A.boot = r; A.secT = null; LS.set('boot', A.boot); if (r.settings.school) LS.set('schoolName', r.settings.school); }
@@ -1490,6 +1505,7 @@ function formSheet(o) {
 
 /* ───────── MANAGE (admin) / MORE (teacher) ───────── */
 function vMore() {
+  if (A.arch) return vMorePast();
   const S = A.boot.settings, B = A.boot, admin = can('admin'), nPh = Object.keys(A.photos || {}).length;
   const item = (id, icon, title, sub) => `<button class="mi" id="${id}"><span class="mic">${icon}</span><span class="nm">${title}<small>${sub}</small></span><span class="chev">›</span></button>`;
   const I = {
@@ -1498,6 +1514,7 @@ function vMore() {
     sec: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg>', ppl: '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg>',
     cam: '<svg viewBox="0 0 24 24"><path d="M20 7h-3l-2-3H9L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg>', qr: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v7h-7"/></svg>',
     clock: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>', off: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M9 14l6 5M15 14l-6 5"/></svg>',
+    box: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg>',
     rules: '<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7.5 2.8C19.5 16.4 12 21 12 21z"/></svg>'
   };
   let html = `<h2>${admin ? 'Manage' : 'More'}</h2>`;
@@ -1511,6 +1528,7 @@ function vMore() {
     html += `<h3>School</h3><div class="list">
       ${item('mProf', I.school, 'School profile', esc(S.school || 'Not set') + (S.schoolId ? ' · ' + esc(S.schoolId) : '') + ' · logos, signatories')}
       ${item('mTerm', I.cal, 'School year and terms', 'SY ' + esc(S.sy) + ' · Term 1: ' + esc(S.t1s ? niceDate(S.t1s) : '—'))}
+      ${item('mYrs', I.box, 'School years', 'SY ' + esc(S.sy) + ' · ' + (B.years || []).length + ' past year(s) · start the next year')}
       ${item('mPins', I.key, 'Access and PINs', 'Admin' + (B.pins && B.pins.teacher ? ', Teacher' : '') + (B.pins && B.pins.scan ? ', Scanner' : '') + ' PIN in use')}
       ${item('mShare', I.share, 'Share NARITO with teachers', 'Setup link and QR — no typing of links')}</div>
       <h3>Learners</h3><div class="list">
@@ -1523,6 +1541,7 @@ function vMore() {
       ${item('mNC', I.off, 'No-class days', Object.keys(B.noClass).length + ' day(s) · holidays, suspensions')}
       ${item('mRules', I.rules, 'Care and WATCH rules', 'Home visit after ' + esc(S.hvStreak) + ' absences · early bird ' + esc(S.earlyMin) + ' min before')}</div>`;
   }
+  if (!admin) html += `<h3>Records</h3><div class="list">${item('mYrs', I.box, 'School years', 'SY ' + esc(S.sy) + ' · ' + (B.years || []).length + ' past year(s) to look back on')}</div>`;
   html += `<h3>This phone</h3>
     <div class="card" id="instCard" hidden style="border-color:#efd58b;background:var(--goldbg)"><b>Install NARITO as an app</b><div class="note" style="margin:2px 0 10px">Get its own icon on the home screen. It opens full screen and works with no signal.</div>
       <button class="btn gold" id="instM" style="width:100%">⤓ Install NARITO</button></div>
@@ -1541,11 +1560,131 @@ function vMore() {
     on('mSch', schoolSchedule); on('mNC', manageNoClass); on('mRules', editRules);
     document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { const t = $('#' + b.dataset.go); if (t) t.click(); });
   }
+  $('#mYrs').onclick = schoolYears;
   $('#instM').onclick = installApp; showInstall();
   $('#mSync').onclick = () => $('#pill').click();
   $('#mRef').onclick = async () => { try { A.boot = await call('apiBoot'); A.secT = null; LS.set('boot', A.boot); await syncPhotos(); toast('Updated from the school database.'); vMore(); } catch (e) { toast('Needs internet.'); } };
   $('#mOut').onclick = () => { if (A.queue.length && !confirm(A.queue.length + ' scan(s) are not synced yet. They stay on this phone. Log out anyway?')) return; logout(); };
 }
+/* ───────── SCHOOL YEARS ─────────
+   The Google Sheet holds the current school year. Each past year is saved in its own archive file in the admin's Google Drive
+   and opens here VIEW ONLY: Daily, Reports, SF2, WATCH and the Care list work as before; nothing can be changed. */
+const yearsList = () => ((A.arch ? A.live.boot : A.boot).years || []);
+const ro = () => { if (A.arch) { toast('Past school year — view only.'); return true; } return false; };
+const okDay = d => /^\d{4}-\d\d-\d\d$/.test(String(d || ''));
+const permHint = m => /authoriz|permission|openById|create/i.test(m) ? 'Apps Script needs one more permission. In the Google Sheet: NARITO menu → 4 · Allow school-year archives → Allow. Then try again.' : m;
+async function openYear(id) {
+  if (!navigator.onLine) return toast('Opening a past school year needs internet.');
+  const y = yearsList().find(x => x.id === id);
+  sheet(`<h4>Opening SY ${esc(y ? y.sy : '')}…</h4><div class="note">Loading the whole school year from its archive. This takes a few seconds.</div>`);
+  let d;
+  try { d = await call('apiArchive', id); }
+  catch (e) { closeSheet(); return toast('Could not open: ' + permHint(errMsg(e))); }
+  if (!A.arch) A.live = { boot: A.boot, rec: A.rec, loaded: A.loaded, U: { ym: U.ym, date: U.date, period: U.period, wper: U.wper, sec: U.sec, sf2: U.sf2 } };
+  const rec = {};
+  (d.records || []).forEach(r => { (rec[r[0]] = rec[r[0]] || {})[r[1]] = [r[2], r[3], r[4], r[5] || '']; });
+  delete d.records;
+  A.arch = d.archive; A.boot = d; A.rec = rec; A.loaded = {}; A.secT = null;
+  const days = Object.keys(rec).sort(), last = days.length ? days[days.length - 1] : (okDay(d.settings.t3e) ? d.settings.t3e : today());
+  U.date = last; U.ym = last.slice(0, 7); U.period = 'sy'; U.wper = 'sy'; U.sec = 'ALL'; U.sf2 = null;
+  closeSheet(); pastBar(); applyRole(); go('reports');
+  toast('SY ' + A.arch.sy + ' is open — view only.');
+}
+function exitYear() {
+  if (!A.arch) return;
+  const L = A.live;
+  A.boot = L.boot; A.rec = L.rec; A.loaded = L.loaded; Object.assign(U, L.U);
+  A.arch = null; A.live = null; A.secT = null;
+  closeSheet(); pastBar(); applyRole(); go('reports');
+}
+function pastBar() {
+  const b = $('#pastBar');
+  document.body.classList.toggle('pastmode', !!A.arch);
+  if (!A.arch) { b.hidden = true; b.innerHTML = ''; return; }
+  b.hidden = false;
+  b.innerHTML = `<div class="wrap"><span>Viewing <b>SY ${esc(A.arch.sy)}</b><br>Past school year · view only</span><button id="pbBack">Back to SY ${esc(A.live.boot.settings.sy)}</button></div>`;
+  $('#pbBack').onclick = exitYear;
+}
+function schoolYears() {
+  const cur = A.arch ? A.live.boot : A.boot, S = cur.settings, ys = yearsList().slice().reverse(), admin = can('admin');
+  const opened = id => (A.arch ? A.arch.id : '') === id;
+  sheet(`<h4>School years</h4><div class="note">Every school year is kept in its own archive file in the admin's Google Drive. A past year opens here view only — Daily, Reports, SF2, WATCH and the Care list.</div>
+    <div class="list" style="margin-top:10px">
+      <button class="li" data-y=""><span class="nm">SY ${esc(S.sy)}<small>Current school year${okDay(S.syOpened) ? ' · started in NARITO ' + esc(niceDate(S.syOpened)) : ''}</small></span>${opened('') ? '<span class="badge b-p">Open</span>' : '<span class="chev">›</span>'}</button>
+      ${ys.map(y => `<button class="li" data-y="${esc(y.id)}"><span class="nm">SY ${esc(y.sy)}<small>Past year · closed ${esc(okDay(y.closed) ? niceDate(y.closed) : y.closed)} · ${y.learners} learners · ${y.records} attendance records</small></span>${opened(y.id) ? '<span class="badge b-p">Open</span>' : '<span class="chev">›</span>'}</button>`).join('')}
+    </div>
+    ${ys.length ? '' : `<p class="note">No past school year yet. When SY ${esc(S.sy)} ends, the admin starts the next school year here, and SY ${esc(S.sy)} is saved as an archive you can always open again.</p>`}
+    ${admin && ys.some(y => y.url) ? `<p class="note">Archive files in Google Drive: ${ys.filter(y => y.url).map(y => `<a href="${esc(y.url)}" target="_blank" rel="noopener">SY ${esc(y.sy)}</a>`).join(' · ')}</p>` : ''}
+    ${admin && !A.arch ? '<div class="opt"><button class="btn gold" id="syNew">Start the next school year…</button></div>' : ''}`);
+  document.querySelectorAll('#sheet [data-y]').forEach(b => b.onclick = () => {
+    const id = b.dataset.y;
+    if (!id) { if (A.arch) exitYear(); else closeSheet(); return; }
+    if (opened(id)) return closeSheet();
+    openYear(id);
+  });
+  if ($('#syNew')) $('#syNew').onclick = closeYearWizard;
+}
+function vMorePast() {
+  const S = A.boot.settings, B = A.boot, nDays = Object.keys(A.rec).length;
+  $('#view').innerHTML = `<h2>SY ${esc(A.arch.sy)}</h2>
+    <div class="card"><b>Past school year · view only</b><div class="note" style="margin:4px 0 10px">${esc(S.school || '')}<br>${B.students.length} learners · ${B.sections.length} sections · ${nDays} day(s) with attendance · closed ${esc(okDay(A.arch.closed) ? niceDate(A.arch.closed) : A.arch.closed)}<br>School Head: ${esc(S.principal || '—')} · LIS Coordinator: ${esc(S.lis || '—')}</div>
+      <div class="row"><button class="btn" id="aBack">Back to SY ${esc(A.live.boot.settings.sy)}</button><button class="btn ghost" id="aYrs">Other school years</button></div>
+      ${S.sheetUrl ? `<a class="note" style="display:block;margin-top:10px;text-align:center" href="${esc(S.sheetUrl)}" target="_blank" rel="noopener">Open the SY ${esc(A.arch.sy)} archive file (Google Sheet)</a>` : ''}</div>
+    <h3>Sections that year</h3><div class="card scroll"><table class="t"><tr><th>Section</th><th>Grade</th><th>Adviser</th><th>Learners</th></tr>
+      ${B.sections.map(x => `<tr><td>${esc(x.name)}</td><td>${esc(x.grade)}</td><td>${esc(x.adviser)}</td><td>${B.students.filter(t => t.section === x.name).length}</td></tr>`).join('') || '<tr><td colspan="4">No sections.</td></tr>'}</table></div>
+    <p class="note" style="text-align:center">${APP_V}</p>`;
+  $('#aBack').onclick = exitYear; $('#aYrs').onclick = schoolYears;
+}
+/* Admin: save the year that ends into its archive, then prepare the next year (sections move up, learners keep their QR IDs). */
+function closeYearWizard() {
+  if (!navigator.onLine) return toast('Starting a new school year needs internet.');
+  if (A.queue.length) { sync(); return toast(A.queue.length + ' scan(s) on this phone are not synced yet. Wait for “Synced”, then try again.'); }
+  const S = A.boot.settings, secs = A.boot.sections;
+  const m = /^(\d{4})\D+(\d{4})$/.exec(S.sy || ''), y1 = m ? +m[2] : nowD().getFullYear(), nextSy = y1 + ' - ' + (y1 + 1);
+  const plus = d => { if (!okDay(d)) return ''; const x = new Date(+d.slice(0, 4) + 1, +d.slice(5, 7) - 1, +d.slice(8, 10)); return x.getFullYear() + '-' + pad(x.getMonth() + 1) + '-' + pad(x.getDate()); };
+  const T = [['t1s', 'Term 1 starts'], ['t1e', 'Term 1 ends'], ['t2s', 'Term 2 starts'], ['t2e', 'Term 2 ends'], ['t3s', 'Term 3 starts'], ['t3e', 'Term 3 ends'], ['cutoff', 'Enrolment cut-off (1st Friday)']];
+  const grad = g => /12/.test(g || ''), up = g => String(g || '').replace(/11/, '12');
+  sheet(`<h4>Start the next school year</h4>
+    <div class="note">NARITO first saves <b>all of SY ${esc(S.sy)}</b> — learners, attendance, in/out logs, photos, SF2s, interventions and settings — in a new archive file in Google Drive, and checks the copy. Only then is the new year prepared. SY ${esc(S.sy)} stays open to view anytime from <b>School years</b>.</div>
+    <div class="warn" style="margin-top:10px"><b>Before you start:</b> every phone shows <b>Synced</b>, and the last SF2s of SY ${esc(S.sy)} are generated (they are copied into the archive too).</div>
+    <div class="form"><label class="fld full"><span>New school year</span><input type="text" id="yS" value="${esc(nextSy)}" autocomplete="off"></label>
+      ${T.map(x => `<label class="fld${x[0] === 'cutoff' ? ' full' : ''}"><span>${x[1]}</span><input type="date" id="y_${x[0]}" value="${esc(plus(S[x[0]]))}"></label>`).join('')}</div>
+    <p class="note">Dates are last year's plus one year — change them to the new DepEd school calendar.</p>
+    <h3>Sections in the new year</h3>
+    <div class="note">Graduating sections and their learners are kept only in the archive. Sections that move up keep their learners with the <b>same Student ID and QR card</b> — type the new name or grade if it changes. Add the new Grade 11 sections afterwards in Manage → Sections.</div>
+    ${secs.map((x, i) => `<div class="card yr" data-i="${i}"><b>${esc(x.name)}</b> <span class="note">${esc(x.grade || '')} · ${A.boot.students.filter(t => t.section === x.name).length} learners</span>
+      <select class="ya" aria-label="What happens to ${esc(x.name)}"><option value="keep" ${grad(x.grade) ? '' : 'selected'}>Moves up / continues</option><option value="graduate" ${grad(x.grade) ? 'selected' : ''}>Graduating — not in the new year</option></select>
+      <div class="row yk"${grad(x.grade) ? ' hidden' : ''}><input type="text" class="yn" value="${esc(x.name)}" placeholder="Section name" aria-label="New section name"><input type="text" class="yg" value="${esc(grad(x.grade) ? x.grade : up(x.grade))}" placeholder="Grade level" aria-label="New grade level"></div></div>`).join('') || '<p class="note">No sections yet.</p>'}
+    <label class="pick" style="border:0"><input type="checkbox" id="yLeft" checked>Do not carry over learners who transferred out, shifted out or stopped schooling (NLS) this year</label>
+    <div class="form"><label class="fld full"><span>To confirm, type the new school year again</span><input type="text" id="yC" placeholder="${esc(nextSy)}" autocomplete="off"></label></div>
+    <div class="opt"><button class="btn gold" id="yGo">Save SY ${esc(S.sy)} and start the new year</button><button class="btn ghost" id="yX">Cancel</button></div>`);
+  document.querySelectorAll('#sheet .yr .ya').forEach(sel => sel.onchange = () => { sel.parentNode.querySelector('.yk').hidden = sel.value === 'graduate'; });
+  $('#yX').onclick = closeSheet;
+  $('#yGo').onclick = async () => {
+    const norm = v => String(v || '').replace(/\s/g, '');
+    const sy = $('#yS').value.trim();
+    if (norm($('#yC').value) !== norm(sy)) return toast('Type the new school year again to confirm.');
+    const o = { sy: sy, terms: {}, plan: {}, removeLeft: $('#yLeft').checked };
+    T.forEach(x => o.terms[x[0]] = $('#y_' + x[0]).value);
+    document.querySelectorAll('#sheet .yr').forEach(c => { const x = secs[+c.dataset.i];
+      o.plan[x.name] = { action: $('.ya', c).value, name: $('.yn', c).value.trim(), grade: $('.yg', c).value.trim() }; });
+    const b = $('#yGo'); b.disabled = true; b.textContent = 'Saving SY ' + S.sy + '… (up to a minute)';
+    try {
+      const r = await adminCall('apiCloseYear', o);
+      A.rec = {}; A.loaded = {}; LS.set('recToday', null); LS.set('syo', r.settings.syOpened || '');
+      const c = r.closed || {}, a = c.archive || {};
+      sheet(`<h4>SY ${esc(r.settings.sy)} has started</h4>
+        <div class="card" style="border-color:#a9d8c5;background:var(--mint)"><b>SY ${esc(S.sy)} is saved.</b><div class="note">${a.learners || 0} learners and ${a.records || 0} attendance records are in its archive file. Open it anytime: Manage → School years.</div>
+          ${a.url ? `<a class="note" href="${esc(a.url)}" target="_blank" rel="noopener">Open the archive file</a>` : ''}</div>
+        <div class="note" style="margin-top:10px">${c.carried || 0} learner(s) carried over with the same QR ID · ${c.removed || 0} not carried over (graduated or left).</div>
+        <h3>Next</h3><div class="note">1. Sections: add the new Grade 11 sections and set this year's advisers.<br>2. Learners: import the new learners; print QR cards for them only.<br>3. Check the School schedule and No-class days.<br>4. Other phones update by themselves when they open NARITO online.</div>
+        <div class="opt"><button class="btn" id="yD1">Open Sections</button><button class="btn ghost" id="yD2">Done</button></div>`);
+      $('#yD1').onclick = manageSections; $('#yD2').onclick = () => { closeSheet(); vMore(); };
+      vMore();
+    } catch (e) { b.disabled = false; b.textContent = 'Save SY ' + S.sy + ' and start the new year'; toast('Could not start the new year: ' + permHint(errMsg(e))); }
+  };
+}
+
 function pickSection(title, fn) {
   if (!A.boot.sections.length) return toast('Add a section first (Manage → Sections).');
   sheet(`<h4>${esc(title)}</h4><div class="note">Choose a section.</div><div class="list" style="margin-top:10px">${A.boot.sections.map(s => `<button class="li" data-s="${esc(s.name)}"><span class="nm">${esc(s.name)}<small>${esc(s.grade)} · ${A.boot.students.filter(x => x.section === s.name).length} learners</small></span><span class="chev">›</span></button>`).join('')}</div>`);
@@ -1929,6 +2068,19 @@ const DEMO = (function () {
       boot.sections.forEach(s => { const x = o.sections[s.name]; if (x) { s.late = x.late; s.dismiss = x.dismiss; } }); return JSON.parse(JSON.stringify(boot)); },
     apiNoClass: (dd, why) => { if (why) boot.noClass[dd] = why; else delete boot.noClass[dd]; return Object.assign({}, boot.noClass); },
     apiPhotos: () => ({ now: '', photos: [], ids: Object.keys(A.photos || {}) }), apiSetPhoto: () => ({ ok: true }),
+    apiArchive: id => { const y = (boot.years || []).find(x => x.id === id); if (!y) throw new Error('Not found');
+      return JSON.parse(JSON.stringify(Object.assign({}, y.data, { role: 'admin', archive: { id: y.id, sy: y.sy, closed: y.closed } }))); },
+    apiCloseYear: o => { const old = JSON.parse(JSON.stringify({ settings: boot.settings, sections: boot.sections, students: boot.students, noClass: boot.noClass, sched: boot.sched, log: boot.log, presets: [] }));
+      old.records = recs.slice();
+      const id = 'demo-' + Date.now(), gone = {}, ren = {};
+      boot.sections.forEach(x => { const p = o.plan[x.name] || {}; if (p.action === 'graduate') gone[x.name] = 1; else ren[x.name] = p.name || x.name; });
+      (boot.years = boot.years || []).push({ id: id, sy: boot.settings.sy, closed: today(), learners: boot.students.length, records: recs.length, url: '', data: old });
+      const before = boot.students.length;
+      boot.students = boot.students.filter(x => !gone[x.section] && !(o.removeLeft && x.exit)).map(x => Object.assign(x, { section: ren[x.section] || x.section, enroll: '', enrollType: '', exit: '', exitType: '', remarks: '' }));
+      boot.sections = boot.sections.filter(x => !gone[x.name]).map(x => Object.assign(x, { name: ren[x.name], grade: (o.plan[x.name] || {}).grade || x.grade }));
+      recs.length = 0; boot.noClass = {}; boot.sched = {}; boot.log = [];
+      Object.assign(boot.settings, o.terms, { sy: o.sy, syOpened: today() });
+      const b = DEMO.apiBoot(); b.closed = { archive: { id: id, url: '', learners: before, records: old.records.length }, carried: boot.students.length, removed: before - boot.students.length }; return b; },
     apiLogIntervention: () => true, apiSf2: () => { throw new Error('SF2 is created inside your Google Sheet (not available in demo).'); }
   };
 })();
